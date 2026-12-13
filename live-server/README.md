@@ -16,3 +16,5 @@ Runs on the Workers free plan (SQLite-backed Durable Object).
 
 Local test: `npx wrangler dev --var ALLOW_LOCAL:1`, then open the site with
 `?live=ws://127.0.0.1:8787/plaza`.
+
+Auto-deploys: Cloudflare Workers Builds is connected to this folder (path `/live-server`, branch `main`).
