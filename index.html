@@ -968,11 +968,11 @@ function hero(){
  canvas.addEventListener('dblclick',next);
  function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(visible.get(canvas)===false||document.hidden)return;
   fit(r,cam,canvas);mat.uniforms.uT.value=now/1000;
-  if(prog<1){prog=Math.min(1,prog+dt/2.2);for(let i=0;i<N;i++){const d=Math.min(1,Math.max(0,(prog*1.35-seed[i]*.35)));const e=ease(d);const j=i*3;
-    const sw=Math.sin(d*Math.PI)*.35*(seed[i]-.5);pos[j]=from[j]+(to[j]-from[j])*e+sw;pos[j+1]=from[j+1]+(to[j+1]-from[j+1])*e+sw*.6;pos[j+2]=from[j+2]+(to[j+2]-from[j+2])*e}
+  if(prog<1){prog=Math.min(1,prog+dt/(reduce?3.2:2.2));for(let i=0;i<N;i++){const d=Math.min(1,Math.max(0,(prog*1.35-seed[i]*.35)));const e=ease(d);const j=i*3;
+    const sw=reduce?0:Math.sin(d*Math.PI)*.35*(seed[i]-.5);pos[j]=from[j]+(to[j]-from[j])*e+sw;pos[j+1]=from[j+1]+(to[j+1]-from[j+1])*e+sw*.6;pos[j+2]=from[j+2]+(to[j+2]-from[j+2])*e}
    g.attributes.position.needsUpdate=true}
-  else if(!reduce){hold+=dt;if(hold>4.2){hold=0;next()}}
-  st.vy*=.94;st.vx*=.94;grp.rotation.y+=(reduce?0:dt*.18)+st.vy;grp.rotation.x+=st.vx;grp.rotation.x*=.985;
+  else{hold+=dt;if(hold>(reduce?7:4.2)){hold=0;next()}}
+  st.vy*=.94;st.vx*=.94;grp.rotation.y+=dt*(reduce?.06:.18)+st.vy;grp.rotation.x+=st.vx;grp.rotation.x*=.985;
   grp.rotation.z+=((st.mx*.12)-grp.rotation.z)*.04;cam.position.x+=(st.mx*.5-cam.position.x)*.04;cam.position.y+=(-st.my*.4-cam.position.y)*.04;cam.lookAt(0,0,0);
   rings.forEach((l,k)=>{l.rotation.z+=dt*(.05+k*.03)});r.render(scene,cam)}
  requestAnimationFrame(frame)}
@@ -1109,7 +1109,7 @@ function aurora(){
  canvas.parentElement.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();tgt.set((e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height)});
  canvas.parentElement.addEventListener('pointerleave',()=>tgt.set(.5,.5));
  function frame(now){requestAnimationFrame(frame);if(visible.get(canvas)===false||document.hidden)return;fit(r,null,canvas);u.uR.value.set(canvas.clientWidth,canvas.clientHeight);
-  u.uT.value=reduce?10:now/1000;u.uM.value.lerp(tgt,.06);r.render(scene,cam)}
+  u.uT.value=reduce?now/2500:now/1000;u.uM.value.lerp(tgt,.06);r.render(scene,cam)}
  requestAnimationFrame(frame)}
 
 if(glOK){try{hero()}catch(e){console.warn(e)}try{product()}catch(e){console.warn(e)}try{aurora()}catch(e){console.warn(e)}try{city()}catch(e){console.warn(e)}}
