@@ -425,7 +425,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <h2>Let's get your business set up.</h2>
       <p>Your first consultation is free. Tell us what you need and we'll reply within one business day.</p>
       <div class="ways">
-        <a class="way" href="mailto:0kevindelacruz0@gmail.com?subject=Junglewires%20inquiry"><span class="wi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span><small>Email</small><strong>0kevindelacruz0@gmail.com</strong></span></a>
+        <a class="way" href="mailto:hello@junglewires.com?subject=Junglewires%20inquiry"><span class="wi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span><small>Email</small><strong>hello@junglewires.com</strong></span></a>
       </div>
     </div>
     <form id="lead" novalidate>
@@ -543,14 +543,14 @@ form.addEventListener('submit',e=>{
   const d={name:v('f-name'),business:v('f-biz'),email:v('f-email'),phone:v('f-phone'),need:v('f-need'),message:v('f-msg')};
   if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)){show('err','Please add your name and a valid email so we can reply.');return}
   const body=`Name: ${d.name}\nBusiness: ${d.business}\nEmail: ${d.email}\nPhone: ${d.phone}\nNeed: ${d.need}\n\n${d.message}`;
-  const mail='mailto:0kevindelacruz0@gmail.com?subject='+encodeURIComponent('Junglewires inquiry: '+d.need)+'&body='+encodeURIComponent(body);
-  show('',`Thanks, ${esc(d.name)}! Your message is ready. <a href="${esc(mail)}">Tap here to send it by email</a>. If your email app doesn't open, write to 0kevindelacruz0@gmail.com.`);
+  const mail='mailto:hello@junglewires.com?subject='+encodeURIComponent('Junglewires inquiry: '+d.need)+'&body='+encodeURIComponent(body);
+  show('',`Thanks, ${esc(d.name)}! Your message is ready. <a href="${esc(mail)}">Tap here to send it by email</a>. If your email app doesn't open, write to hello@junglewires.com.`);
   try{const a=document.createElement('a');a.href=mail;a.click()}catch(err){}
 });
 }
 
 {
-const EMAIL='0kevindelacruz0@gmail.com';
+const EMAIL='hello@junglewires.com';
 const $=id=>document.getElementById(id);
 const log=$('cbLog'),chipsEl=$('cbChips'),box=$('cb'),openB=$('cbOpen'),inp=$('cbIn');
 let es=false,lead=null,started=false;
