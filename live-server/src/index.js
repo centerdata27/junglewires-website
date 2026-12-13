@@ -11,9 +11,8 @@ const ALLOWED_ORIGINS = [
 ];
 const MAX_PEOPLE = 40;
 const ROOM_RADIUS = 9;
-const ANIMALS = ["Toucan", "Jaguar", "Sloth", "Tree Frog", "Macaw", "Capybara", "Ocelot", "Gecko",
-  "Tapir", "Iguana", "Parrot", "Lemur", "Panther", "Chameleon", "Hummingbird", "Otter",
-  "Kinkajou", "Coati", "Armadillo", "Quetzal"];
+const ANIMALS = ["Jaguar", "Tiger", "Monkey", "Gorilla", "Sloth", "Tree Frog", "Toucan", "Parrot",
+  "Capybara", "Elephant", "Turtle", "Chameleon"];
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? v : 0));
 const round = (v) => Math.round(v * 100) / 100;
@@ -45,9 +44,16 @@ export class Plaza extends DurableObject {
     const usedSlots = new Set(current.map((x) => x.p.slot));
     let slot = 0;
     while (usedSlots.has(slot)) slot++;
+    // A different animal for everyone; once all are taken, number the repeats ("Jaguar 2").
     const usedNames = new Set(current.map((x) => x.p.name));
     const free = ANIMALS.filter((a) => !usedNames.has(a));
-    const name = (free.length ? free : ANIMALS)[Math.floor(Math.random() * (free.length || ANIMALS.length))];
+    let name = free.length ? free[Math.floor(Math.random() * free.length)] : null;
+    if (!name) {
+      const base = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+      let n = 2;
+      while (usedNames.has(`${base} ${n}`)) n++;
+      name = `${base} ${n}`;
+    }
     const angle = Math.random() * Math.PI * 2;
     const me = {
       id: crypto.randomUUID().slice(0, 8),
