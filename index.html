@@ -973,7 +973,7 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 @media(max-width:720px){.lab{grid-template-columns:minmax(0,1fr)}.lb{min-height:360px}.lab .lbA{grid-row:auto;min-height:620px}.stack{height:380px}#hero3d{inset:-4%;width:108%;height:108%}.skhero{grid-template-columns:1fr}.skimg{display:none}}
 </style>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"./vendor/RoundedBoxGeometry.js","three/addons/loaders/FontLoader.js":"./vendor/FontLoader.js","three/addons/geometries/TextGeometry.js":"./vendor/TextGeometry.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -1398,7 +1398,7 @@ function shield(){const c=document.getElementById('shield3d');if(!c)return;const
 /* ===== 3D FOOTER LETTERS ===== */
 function foot(){const c=document.getElementById('foot3d');if(!c)return;const r=R(c);r.toneMappingExposure=1.45;const sc=new THREE.Scene();sc.environment=env(r);
  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,20);
- new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/optimer_bold.typeface.json',font=>{
+ new FontLoader().load('./vendor/optimer_bold.typeface.json',font=>{
   const word='Junglewires',gold=new THREE.MeshPhysicalMaterial({color:'#D8C08A',metalness:1,roughness:.22,clearcoat:.6}),jade=new THREE.MeshPhysicalMaterial({color:'#8FE3B8',metalness:.9,roughness:.25});
   const L=[];let x=0;const grp=new THREE.Group();sc.add(grp);
   for(const ch of word){const g=new TextGeometry(ch,{font,size:1.6,height:.45,curveSegments:10,bevelEnabled:true,bevelThickness:.06,bevelSize:.04,bevelSegments:4});g.computeBoundingBox();const w=g.boundingBox.max.x-g.boundingBox.min.x;
