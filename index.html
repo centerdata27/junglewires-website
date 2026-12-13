@@ -1158,7 +1158,7 @@ const cv=document.getElementById('parts');if(cv){const x=cv.getContext('2d');let
  function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   const d=D[design];const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
   let fs=Math.min(W/4.2,150);c.font=d.font.replace('{s}',fs);const tw=c.measureText(text).width;if(tw>W*.88){fs*=W*.88/tw;c.font=d.font.replace('{s}',fs)}
-  const cy=H*(W<500?.3:.33);c.fillText(text,W/2,cy);
+  const cy=H*(W<500?.25:.27);c.fillText(text,W/2,cy);
   const px=c.getImageData(0,0,W,H).data;let step=d.step;if(W<500)step=Math.max(3,step-1);const old=P;P=[];
   for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step){if(px[(yy*W+xx)*4+3]>128){const q=old.length?old[(P.length*7)%old.length]:null;
    P.push({hx:xx,hy:yy,x:q?q.x:W/2+(Math.random()-.5)*W,y:q?q.y:H+20+Math.random()*60,vx:(Math.random()-.5)*6,vy:-Math.random()*8,c:d.cols[(Math.random()*d.cols.length)|0],r:Math.random()*6.28,vr:(Math.random()-.5)*.3})}}}
