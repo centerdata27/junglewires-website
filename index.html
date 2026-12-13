@@ -323,12 +323,43 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
         <h3>Websites</h3>
         <p>Fast, polished websites built for phones first, with booking, contact forms and your Google Business Profile set up so customers find you.</p>
         <div class="tags"><span>Custom design</span><span>Booking</span><span>Google Business</span><span>Hosting</span></div>
-        <div class="ui" aria-hidden="true"><div class="webui sk"><div class="bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="skb"><div class="skh"><b></b><b></b><b></b></div><div class="skhero"><div><i class="l1"></i><i class="l2"></i><i class="l3"></i><span class="skbtn"></span></div><div class="skimg"></div></div><div class="skcards"><i></i><i></i><i></i></div></div></div></div>
+        <div class="ui wb" id="wb">
+          <div class="wbc">
+            <div class="wbg" role="group" aria-label="Business"><span>Business</span><button type="button" class="on" data-b="cafe">Café</button><button type="button" data-b="barber">Barbershop</button><button type="button" data-b="boutique">Boutique</button></div>
+            <div class="wbg" role="group" aria-label="Theme"><span>Theme</span><button type="button" class="dot on" data-t="jungle" aria-label="Jungle theme"></button><button type="button" class="dot" data-t="sunset" aria-label="Sunset theme"></button><button type="button" class="dot" data-t="ocean" aria-label="Ocean theme"></button><button type="button" class="dot" data-t="mono" aria-label="Black and white theme"></button></div>
+            <div class="wbg" role="group" aria-label="Layout"><span>Layout</span><button type="button" class="on" data-l="split">Split</button><button type="button" data-l="center">Centered</button></div>
+          </div>
+          <div class="wbb"><div class="bar"><i></i><i></i><i></i><span id="wbUrl">cafeluna.com</span></div>
+            <div class="ws" id="ws">
+              <div class="wsn"><b id="wsName">Café Luna</b><span id="wsLinks"><i>Menu</i><i>About</i><i>Visit</i></span></div>
+              <div class="wsh"><div class="wst"><h5 id="wsH">Coffee worth waking up for.</h5><p id="wsP">Fresh roasts in Bushwick. Order ahead, skip the line.</p><button type="button" id="wsBtn">Order ahead</button></div><div class="wsa" id="wsArt"></div></div>
+              <div class="wsc" id="wsCards"></div>
+              <div class="wst2" id="wsToast" role="status" hidden></div>
+            </div></div>
+          <p class="wbn">Click around: every change rebuilds the site live.</p>
+        </div>
       </article>
       <article class="tile t2" data-r>
         <h3>Custom apps</h3>
         <p>When off-the-shelf software doesn't fit, we build the tool your business needs.</p>
-        <div class="ui" aria-hidden="true"><div class="phone sk"><div class="skp"><i class="pt"></i><div class="pcard"></div><div class="prow"><i></i><i></i><i></i><i></i></div><i class="pl1"></i><i class="pl2"></i><div class="pbub"></div><div class="pbub me"></div></div></div></div>
+        <div class="ui appd" id="appd">
+          <div class="ph"><div class="phs">
+            <div class="ntf" id="ntf" role="status" aria-live="polite"><b>Café Luna</b><span>Your order is ready for pickup! ☕</span></div>
+            <div class="scr on" id="scrMenu">
+              <div class="ah"><small>Order ahead</small><b>Café Luna</b></div>
+              <div class="mi" id="menuList"></div>
+              <div class="ab"><span><small id="cartN">0 items</small><b id="cartT">$0.00</b></span><button type="button" id="orderBtn" disabled>Place order</button></div>
+            </div>
+            <div class="scr" id="scrStatus">
+              <div class="ah"><small>Order <span id="ordNo">#1024</span></small><b id="stTitle">Order received</b></div>
+              <div class="pr"><i id="prBar"></i></div>
+              <ol class="steps2"><li id="s1">Received</li><li id="s2">Preparing · Leo is on it</li><li id="s3">Ready for pickup</li></ol>
+              <div class="eta" id="eta">About 4 min</div>
+              <button type="button" class="again" id="againBtn">Order again</button>
+            </div>
+          </div></div>
+          <p class="wbn">Tap + to add items, then place an order.</p>
+        </div>
       </article>
       <article class="tile t6" data-r>
         <h3>Training: video &amp; in person</h3>
@@ -1440,4 +1471,126 @@ if(glOK){for(const f of[core,shield,foot]){try{f()}catch(e){console.warn(e)}}}
 .lbB .lbt{background:linear-gradient(0deg,rgba(4,10,7,.96),rgba(4,10,7,.75) 70%,transparent)}
 @media(max-width:720px){.lbB{min-height:470px}}
 </style>
+
+<style id="demos">
+/* website builder */
+.wb{display:grid;gap:12px}
+.wbc{display:flex;flex-wrap:wrap;gap:8px 16px}
+.wbg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wbg span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.wbg button{min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid rgba(243,240,232,.16);background:rgba(243,240,232,.04);color:var(--ink);font:500 12.5px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.wbg button:hover{background:rgba(243,240,232,.1)}
+.wbg button.on{background:var(--ink);color:#07110C;border-color:var(--ink)}
+.wbg .dot{width:28px;min-height:28px;height:28px;padding:0;border:2px solid rgba(243,240,232,.2)}
+.wbg .dot.on{background:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(243,240,232,.12)}
+.wbg .dot[data-t=jungle]{background:linear-gradient(135deg,#0B1A13 50%,#D8C08A 50%)!important}
+.wbg .dot[data-t=sunset]{background:linear-gradient(135deg,#FFF4EC 50%,#E2557A 50%)!important}
+.wbg .dot[data-t=ocean]{background:linear-gradient(135deg,#0B1830 50%,#5CC8FF 50%)!important}
+.wbg .dot[data-t=mono]{background:linear-gradient(135deg,#FFFFFF 50%,#111 50%)!important}
+.wbb{border-radius:12px;overflow:hidden;border:1px solid var(--line2);margin-bottom:-28px}
+.ws{--bg:#0B1A13;--ink:#F3F0E8;--acc:#D8C08A;--card:#12261C;--mut:rgba(243,240,232,.65);position:relative;background:var(--bg);color:var(--ink);padding:14px 18px 30px;transition:background .5s,color .5s;min-height:280px;font-family:Inter,sans-serif}
+.wsn{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.wsn b{font:600 15px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.wsn span{display:flex;gap:12px;color:var(--mut)}.wsn i{font-style:normal;font-size:11.5px}
+.wsh{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:center;margin:16px 0 14px;transition:all .4s}
+.ws.center .wsh{grid-template-columns:1fr;text-align:center;justify-items:center}
+.ws.center .wsa{order:-1;width:60%;height:90px}
+.wst h5{margin:0;font:600 clamp(18px,2vw,24px)/1.08 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.wst p{margin:8px 0 12px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.wst button{border:0;border-radius:999px;padding:8px 16px;background:var(--acc);color:var(--bg);font:600 12.5px Inter,sans-serif;cursor:pointer;transition:transform .2s,background .5s}
+.ws[data-t=mono] .wst button{color:#fff}
+.wst button:hover{transform:translateY(-1px)}
+.wsa{height:118px;border-radius:12px;overflow:hidden;background:var(--card);transition:background .5s}
+.wsa svg{width:100%;height:100%;display:block}
+.wsc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wsc div{background:var(--card);border-radius:10px;padding:10px;font-size:11.5px;color:var(--mut);transition:background .5s;animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.wsc b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+.wsc div:nth-child(2){animation-delay:.06s}.wsc div:nth-child(3){animation-delay:.12s}
+.wst2{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+.ws.swap .wst,.ws.swap .wsa{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.wbn{margin:0;font-size:12px;color:var(--dim)}
+.tile .wbn{position:relative;z-index:2}
+.wb .wbn{order:-1}
+/* app demo */
+.appd{display:grid;justify-items:center;gap:10px}
+.appd .wbn{order:-1;text-align:center}
+.ph{width:min(100%,250px);border-radius:34px;padding:9px;background:#0B1510;border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}
+.phs{position:relative;height:430px;border-radius:26px;overflow:hidden;background:#F7F3EA;color:#1B1410;font-family:Inter,sans-serif}
+.scr{position:absolute;inset:0;padding:30px 14px 14px;display:flex;flex-direction:column;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .4s,transform .4s}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.ah small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A6E36}
+.ah b{font:600 19px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.mi{display:grid;gap:7px;margin-top:12px}
+.mr{display:flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:7px 8px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.mr .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#F1E8D6;flex:none}
+.mr div{flex:1;min-width:0}.mr div b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr div span{font-size:11px;color:#7A6E60}
+.mr .q{display:flex;align-items:center;gap:6px}
+.mr .q button{width:24px;height:24px;border-radius:50%;border:0;background:#1B1410;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.mr .q button.m{background:#E8DFCC;color:#1B1410}
+.mr .q em{font-style:normal;font-size:12px;font-weight:700;min-width:10px;text-align:center}
+.mr.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.03)}}
+.ab{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1B1410;color:#fff;border-radius:16px;padding:9px 9px 9px 13px}
+.ab small{display:block;font-size:10.5px;color:#C9BBA4}.ab b{font-size:15px}
+.ab button{border:0;border-radius:999px;padding:9px 13px;background:#D8C08A;color:#1B1410;font:700 12px Inter,sans-serif;cursor:pointer}
+.ab button:disabled{opacity:.45;cursor:default}
+.pr{height:6px;border-radius:6px;background:#E8DFCC;overflow:hidden;margin:16px 0 14px}
+.pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2FA36B,#D8C08A);transition:width .6s}
+.steps2{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps2 li{position:relative;padding-left:28px;font-size:13px;color:#A89B88;transition:color .3s}
+.steps2 li::before{content:"";position:absolute;left:0;top:-1px;width:18px;height:18px;border-radius:50%;border:2px solid #D8CDB8;background:#fff;transition:all .3s}
+.steps2 li.done{color:#1B1410;font-weight:600}
+.steps2 li.done::before{background:#2FA36B;border-color:#2FA36B;box-shadow:inset 0 0 0 3px #fff}
+.steps2 li.now{color:#1B1410}
+.steps2 li.now::before{border-color:#D8C08A;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 5px rgba(216,192,138,.35)}}
+.eta{margin-top:16px;font-size:12px;color:#7A6E60}
+.again{margin-top:auto;border:0;border-radius:999px;padding:10px;background:#1B1410;color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .3s;pointer-events:none}
+.again.on{opacity:1;pointer-events:auto}
+.ntf{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:12px;transform:translateY(-130%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ntf b{display:block;font-size:11px;color:#8A6E36}
+.ntf.on{transform:none}
+@media(max-width:720px){.wsh{grid-template-columns:1fr}.wsa{height:90px}.wbc{gap:8px}}
+</style>
+
+<script>
+/* ===== Website builder demo ===== */
+{
+const ws=document.getElementById('ws');if(ws){
+ const art={
+  cafe:'<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#3B2416"/><ellipse cx="100" cy="62" rx="50" ry="44" fill="#F3F0E8"/><ellipse cx="100" cy="62" rx="40" ry="35" fill="#9A5A2E"/><path d="M100 82c-19-12-21-26-10-30 5-2 9 2 10 5 2-3 5-7 10-5 11 4 9 18-10 30z" fill="#F6E7D2"/><path d="M148 52c12 0 12 20 0 20" stroke="#F3F0E8" stroke-width="6" fill="none"/></svg>',
+  barber:'<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#14171C"/><clipPath id="bpc"><rect x="86" y="14" width="28" height="92" rx="6"/></clipPath><rect x="86" y="14" width="28" height="92" rx="6" fill="#F3F0E8"/><g clip-path="url(#bpc)">'+[...Array(10)].map((_,i)=>`<path d="M86 ${i*14-20}l28 16v9l-28-16z" fill="${i%2?'#C0392B':'#2F5DA8'}"/>`).join('')+'</g><rect x="82" y="8" width="36" height="9" rx="4" fill="#D8C08A"/><rect x="82" y="103" width="36" height="9" rx="4" fill="#D8C08A"/><g stroke="#C9CED4" stroke-width="3" fill="none"><circle cx="42" cy="86" r="7"/><circle cx="56" cy="90" r="7"/><path d="M46 80l22-36M52 84l-3-40"/></g></svg>',
+  boutique:'<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#E9DCD3"/><path d="M0 104h200" stroke="#C9B5A8" stroke-width="2"/><path d="M100 14a7 7 0 1 1 7 7c-4 0-7 3-7 7v4" stroke="#6B5446" stroke-width="3" fill="none"/><path d="M100 32l-44 22h88z" fill="none" stroke="#6B5446" stroke-width="3"/><path d="M78 48h44l14 58H64z" fill="#B85C6E"/><path d="M78 48h44l-6 14H84z" fill="#9E4458"/><circle cx="160" cy="34" r="12" fill="#F3C9A8"/><rect x="24" y="70" width="26" height="34" rx="3" fill="#D8C08A"/><path d="M30 70c0-10 14-10 14 0" stroke="#6B5446" stroke-width="2" fill="none"/></svg>'};
+ const B={cafe:{n:'Café Luna',u:'cafeluna.com',h:'Coffee worth waking up for.',p:'Fresh roasts in Bushwick. Order ahead, skip the line.',b:'Order ahead',l:['Menu','About','Visit'],c:[['Oat latte','$6'],['Croissant','$4'],['Cold brew','$5']],t:'Order placed! Ready in 4 min ☕'},
+  barber:{n:'Sharp Lines',u:'sharplines.nyc',h:'Fresh cuts. Zero waiting.',p:'Pick your barber and book your chair in 30 seconds.',b:'Book a cut',l:['Services','Barbers','Hours'],c:[['Skin fade','$40'],['Beard trim','$20'],['Kids cut','$25']],t:'Booked! Thu 3:15 with Marcus ✂️'},
+  boutique:{n:'Maya Rose',u:'mayarose.shop',h:'Made in Brooklyn. Worn everywhere.',p:'Small-batch pieces, made by hand and shipped free.',b:'Shop the drop',l:['New','Shop','Story'],c:[['Linen shirt','$68'],['Silk scarf','$42'],['Canvas tote','$35']],t:'Added to bag! Free shipping 🛍️'}};
+ const T={jungle:['#0B1A13','#F3F0E8','#D8C08A','#12261C','rgba(243,240,232,.65)'],sunset:['#FFF4EC','#2B1B2E','#E2557A','#FFE3D3','rgba(43,27,46,.65)'],ocean:['#0B1830','#EAF2FF','#5CC8FF','#13264A','rgba(234,242,255,.65)'],mono:['#FFFFFF','#111111','#111111','#F1F1F1','rgba(17,17,17,.6)']};
+ let st={b:'cafe',t:'jungle',l:'split'};const $=id=>document.getElementById(id);
+ function render(swap){const b=B[st.b],t=T[st.t];ws.style.setProperty('--bg',t[0]);ws.style.setProperty('--ink',t[1]);ws.style.setProperty('--acc',t[2]);ws.style.setProperty('--card',t[3]);ws.style.setProperty('--mut',t[4]);ws.dataset.t=st.t;
+  ws.classList.toggle('center',st.l==='center');$('wbUrl').textContent=b.u;$('wsName').textContent=b.n;$('wsH').textContent=b.h;$('wsP').textContent=b.p;$('wsBtn').textContent=b.b;
+  $('wsLinks').innerHTML=b.l.map(x=>`<i>${x}</i>`).join('');$('wsArt').innerHTML=art[st.b];$('wsCards').innerHTML=b.c.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('');$('wsToast').hidden=true;
+  if(swap){ws.classList.remove('swap');void ws.offsetWidth;ws.classList.add('swap')}}
+ document.querySelectorAll('#wb .wbg button').forEach(btn=>btn.addEventListener('click',()=>{const k=btn.dataset.b?'b':btn.dataset.t?'t':'l';btn.parentElement.querySelectorAll('button').forEach(o=>o.classList.remove('on'));btn.classList.add('on');st[k]=btn.dataset[k];render(k!=='t')}));
+ let tt=0;$('wsBtn').addEventListener('click',()=>{const el=$('wsToast');el.textContent=B[st.b].t+' (demo)';el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600)});
+ render(false)}}
+
+/* ===== Order-ahead app demo ===== */
+{
+const list=document.getElementById('menuList');if(list){
+ const M=[['☕','Oat latte',6],['🥐','Croissant',4],['🥟','Empanada',3.5],['🧋','Cold brew',5]];const q=M.map(()=>0);const $=id=>document.getElementById(id);
+ list.innerHTML=M.map((m,i)=>`<div class="mr" data-i="${i}"><span class="ic">${m[0]}</span><div><b>${m[1]}</b><span>$${m[2].toFixed(2)}</span></div><span class="q"><button type="button" class="m" aria-label="Remove ${m[1]}">−</button><em>0</em><button type="button" class="p" aria-label="Add ${m[1]}">+</button></span></div>`).join('');
+ function upd(){const n=q.reduce((a,b)=>a+b,0),tot=q.reduce((a,v,i)=>a+v*M[i][2],0);$('cartN').textContent=n+(n===1?' item':' items');$('cartT').textContent='$'+tot.toFixed(2);$('orderBtn').disabled=!n;
+  list.querySelectorAll('.mr').forEach((r,i)=>{r.querySelector('em').textContent=q[i];r.querySelector('.m').style.visibility=q[i]?'visible':'hidden'})}
+ list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.mr'),i=+r.dataset.i;q[i]=Math.max(0,Math.min(9,q[i]+(b.classList.contains('p')?1:-1)));r.classList.remove('bump');void r.offsetWidth;r.classList.add('bump');upd()});
+ let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
+ $('orderBtn').addEventListener('click',()=>{$('ordNo').textContent='#'+(1000+Math.floor(Math.random()*9000));$('scrMenu').classList.remove('on');$('scrStatus').classList.add('on');
+  const s=[$('s1'),$('s2'),$('s3')];s.forEach(x=>x.className='');$('againBtn').classList.remove('on');$('prBar').style.width='8%';$('stTitle').textContent='Order received';$('eta').textContent='About 4 min';
+  s[0].className='done';s[1].className='now';
+  T(()=>{$('prBar').style.width='55%';$('stTitle').textContent='Preparing your order';$('eta').textContent='About 2 min'},1600);
+  T(()=>{$('prBar').style.width='100%';s[1].className='done';s[2].className='done';$('stTitle').textContent='Ready for pickup!';$('eta').textContent='Show order '+$('ordNo').textContent+' at the counter';$('ntf').classList.add('on');$('againBtn').classList.add('on')},4200);
+  T(()=>$('ntf').classList.remove('on'),7600)});
+ $('againBtn').addEventListener('click',()=>{timers.forEach(clearTimeout);timers=[];q.fill(0);upd();$('ntf').classList.remove('on');$('scrStatus').classList.remove('on');$('scrMenu').classList.add('on')});
+ upd()}}
+</script>
 </body></html>
