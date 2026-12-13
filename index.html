@@ -275,7 +275,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       </div>
     </div>
     <div class="stack hi" style="--d:.35s" id="stack" aria-label="Interactive 3D sculpture built with WebGL"><canvas id="hero3d" aria-hidden="true"></canvas><div class="scene" id="scene">
-      <div class="chip c2"><span class="okd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Live WebGL</b><small>Drag to spin · it reacts to you</small></span></div>
+      <div class="chip c2"><span class="okd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Live WebGL</b><small>Drag to spin · click to explode it</small></span></div>
       <div class="chip c1"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><span><b id="shapeName">The globe</b><small>8,000 points, rendered in your browser</small></span></div>
     </div></div>
   </div>
@@ -399,7 +399,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <h2 data-r>New to AI? <em>Start here.</em></h2>
       <p class="intro">No jargon and no expensive software you don't need. We find the busywork AI can take off your plate, set it up on tools you already use, and train your team to use it safely.</p>
       <div class="row" style="margin-top:30px"><a class="btn w" href="#contact">Book an AI introduction</a></div>
-      <div class="orbwrap" aria-hidden="true"><div class="orb"><i style="transform:rotateY(0deg)"></i><i style="transform:rotateY(30deg)"></i><i style="transform:rotateY(60deg)"></i><i style="transform:rotateY(90deg)"></i><i style="transform:rotateY(120deg)"></i><i style="transform:rotateY(150deg)"></i><i style="transform:rotateX(90deg)"></i><span class="orbring"></span><b></b><em style="transform:translate3d(118px,0,0)"></em><em style="transform:translate3d(-80px,-70px,60px)"></em><em style="transform:translate3d(30px,90px,-90px)"></em></div></div>
+      <div class="core-wrap"><canvas id="core3d" aria-label="Liquid gold AI core. Move your cursor over it and click to pulse it."></canvas><span class="core-hint">Touch the AI core · click to pulse</span></div>
     </div>
     <div class="uses" id="uses"></div>
   </div>
@@ -413,6 +413,9 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <p class="intro">Ever visit a place, get home, and suddenly your feed is full of it? That's your phone quietly sharing your location with ad networks. Location Shield is a small privacy box for your home or office, plus a private tunnel for your phone, that blocks location trackers wherever you are.</p>
       <p class="intro" style="font-size:15px">Plug it in, scan a QR code on your phone, done. It blocks third-party trackers and data brokers; apps you've given location permission to (like Maps or Instagram) still follow their own settings, and we'll show you how to lock those down too.</p>
       <div class="row" style="margin-top:30px"><a class="btn w" href="mailto:hello@junglewires.com?subject=Location%20Shield%20waitlist&amp;body=Add%20me%20to%20the%20Location%20Shield%20waitlist.%0A%0AName%3A%20%0AHome%20or%20business%3A%20">Join the waitlist</a></div>
+      <div class="shield-wrap"><canvas id="shield3d" aria-label="Game: tap to fire trackers at the Location Shield and try to get one through."></canvas>
+        <div class="sh-hud"><span><b id="shBlocked">0</b> trackers blocked</span><span class="sh-you">You: <b id="shYou">0</b> fired · <b id="shThru">0</b> got through</span></div>
+        <span class="sh-hint">Tap anywhere to fire a tracker. Can you get past it?</span></div>
     </div>
     <div class="uses"><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>Blocks location trackers</b><span>Stops hidden ad and data-broker trackers inside apps from sending where you've been.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0M12 12v8"/></svg><b>Works away from home</b><span>Your phone tunnels back through the box, so you're covered at the park, the track or the office.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>Hides your real IP</b><span>Websites and ad networks can't pin your location from your internet connection.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg><b>See what was blocked</b><span>A simple dashboard shows which apps tried to share your location, and what got stopped.</span></div></div>
   </div>
@@ -454,6 +457,10 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <p class="kick"><b>08</b>Contact</p>
       <h2>Let's get your business <em>set up.</em></h2>
       <p>Your first consultation is free. Tell us what you need and we'll reply within one business day.</p>
+      <div class="hcard-wrap"><button type="button" class="hcard" id="hcard" aria-label="Junglewires business card. Tap to flip.">
+        <span class="hc-face hc-f"><span class="hc-foil"></span><span class="hc-top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M8 4 C8 14 32 14 32 22 S8 28 10 36" stroke="#8FE3B8" stroke-width="2.6" stroke-linecap="round"/><path d="M20 15.5c3-5 9-6 12-4-2 4-7 6-12 4z" fill="#D8C08A"/><path d="M19 27.5c-3-4-9-4.5-11-2.5 2 3.5 6.5 4.5 11 2.5z" fill="#8FE3B8"/><circle cx="8" cy="4" r="2.6" fill="#F3F0E8"/><circle cx="10" cy="36" r="2.6" fill="#F3F0E8"/></svg><em>EN / ES</em></span><span class="hc-name">Junglewires</span><span class="hc-sub">IT · AI · Websites · Apps · Training</span></span>
+        <span class="hc-face hc-b"><span class="hc-foil"></span><span class="hc-name sm">Let's build<br>something.</span><span class="hc-lines"><span>hello@junglewires.com</span><span>junglewires.com</span><span>Brooklyn, NY · clients everywhere</span></span></span>
+      </button><small class="hc-tip">Move over the card · tap to flip it</small></div>
       <div class="ways">
         <a class="way" href="mailto:hello@junglewires.com?subject=Junglewires%20inquiry"><span class="wi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span><small>Email</small><strong>hello@junglewires.com</strong></span></a>
       </div>
@@ -483,7 +490,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
 
 <div class="canopy" aria-hidden="true" style="height:160px"><svg id="canBot" preserveAspectRatio="xMidYMax slice"></svg></div>
 <footer class="pad">
-  <div class="wrap fwm" aria-hidden="true">Junglewires<em>.</em></div>
+  <div class="wrap foot3d-wrap"><canvas id="foot3d" aria-label="3D gold letters spelling Junglewires. They lift as your cursor passes over them."></canvas><div class="fwm" aria-hidden="true">Junglewires<em>.</em></div></div>
   <div class="wrap">
     <span>© 2026 Junglewires · Brooklyn, NY</span>
     <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">3D Lab</a><a href="#contact">Contact</a></nav>
@@ -965,7 +972,7 @@ function hero(){
  let cur=0,from=sphere,to=sphere,prog=1,last=performance.now(),hold=0;const label=document.getElementById('shapeName');
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  function next(){cur=(cur+1)%shapes.length;from=new Float32Array(pos);to=shapes[cur][0];prog=0;if(label){label.style.opacity=0;setTimeout(()=>{label.textContent=shapes[cur][1];label.style.opacity=1},300)}}
- canvas.addEventListener('dblclick',next);
+ canvas.addEventListener('dblclick',next);let burst=0;addEventListener('jw-burst',()=>{burst=1;for(let i=0;i<N;i++){const j=i*3,k=1.6+seed[i]*2.2;pos[j]*=k;pos[j+1]*=k;pos[j+2]*=k}from=new Float32Array(pos);to=shapes[cur][0];prog=0;hold=0});
  function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(visible.get(canvas)===false||document.hidden)return;
   fit(r,cam,canvas);mat.uniforms.uT.value=now/1000;
   if(prog<1){prog=Math.min(1,prog+dt/(reduce?3.2:2.2));for(let i=0;i<N;i++){const d=Math.min(1,Math.max(0,(prog*1.35-seed[i]*.35)));const e=ease(d);const j=i*3;
@@ -1184,5 +1191,164 @@ if(glow&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
  (function t(){requestAnimationFrame(t);gx+=(x-gx)*.12;gy+=(y-gy)*.12;glow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`})()}
 }
+</script>
+
+<style id="fun3d">
+.core-wrap{position:relative;margin-top:36px;height:340px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(216,192,138,.10),transparent 60%)}
+#core3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.core-hint,.sh-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);white-space:nowrap;pointer-events:none}
+.shield-wrap{position:relative;margin-top:30px;height:360px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,rgba(143,227,184,.08),transparent 60%),#050A07}
+#shield3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:manipulation}
+.sh-hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);pointer-events:none}
+.sh-hud b{font:italic 400 26px/1 var(--serif);color:var(--gold);margin-right:4px}
+.sh-you b{font-size:18px;color:var(--ink)}
+.sh-hint{white-space:normal;text-align:center;width:90%;letter-spacing:.08em}
+/* holo card */
+.hcard-wrap{perspective:1200px;margin:4px 0 22px}
+.hcard{position:relative;display:block;width:min(100%,380px);aspect-ratio:1.75;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);--mx:50%;--my:50%;--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry));font:inherit;text-align:left;border-radius:18px}
+.hcard.flip{transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + 180deg))}
+.hcard.live{transition:transform .12s linear}
+.hc-face{position:absolute;inset:0;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:linear-gradient(135deg,#0B1712,#050A07 60%,#13241A);color:#F3F0E8;box-shadow:0 30px 60px -20px rgba(11,18,14,.55),0 0 0 1px rgba(216,192,138,.35) inset}
+.hc-b{transform:rotateY(180deg)}
+.hc-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.32;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 38%),repeating-linear-gradient(115deg,#ff7ab6 0%,#ffd66b 7%,#8FE3B8 14%,#7ab8ff 21%,#c58bff 28%,#ff7ab6 35%);background-size:100% 100%,300% 300%;background-position:center,var(--mx) var(--my);filter:saturate(.8)}
+.hc-foil::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.hc-top em{font-style:normal;font-size:11px;letter-spacing:.2em;color:#D8C08A}
+.hc-name{position:relative;margin-top:auto;font:italic 400 clamp(34px,4vw,44px)/1 var(--serif);color:#E6CC92;letter-spacing:-.01em}
+.hc-name.sm{font-size:clamp(28px,3.2vw,36px);margin-top:0}
+.hc-sub{position:relative;margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,232,.7)}
+.hc-lines{position:relative;margin-top:auto;display:grid;gap:3px;font-size:13px;color:rgba(243,240,232,.85)}
+.hc-tip{display:block;margin-top:10px;font-size:12px;color:#6B7069}
+/* footer 3D */
+.foot3d-wrap{position:relative;height:clamp(140px,18vw,240px);margin-bottom:20px}
+#foot3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
+#foot3d.ready{opacity:1}
+#foot3d.ready+.fwm{opacity:0}
+.foot3d-wrap .fwm{position:absolute;inset:0;margin:0;transition:opacity .8s;pointer-events:none}
+@media(max-width:720px){.core-wrap{height:280px}.shield-wrap{height:320px}}
+</style>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {FontLoader} from 'three/addons/loaders/FontLoader.js';
+import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let glOK=true;try{const c=document.createElement('canvas');glOK=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){glOK=false}
+const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'120px'});
+function R(canvas){const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.toneMapping=THREE.ACESFilmicToneMapping;io.observe(canvas);return r}
+function fit(r,cam,c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return false;const pr=r.getPixelRatio();if(c.width!==Math.floor(w*pr)||c.height!==Math.floor(h*pr)){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true}
+const env=r=>new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const NOISE=`vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);
+vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);
+vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+
+/* ===== AI CORE ===== */
+function core(){const c=document.getElementById('core3d');if(!c)return;const r=R(c);r.toneMappingExposure=1.6;const sc=new THREE.Scene();sc.environment=env(r);
+ const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,6);
+ const U={uT:{value:0},uAmp:{value:.22},uM:{value:new THREE.Vector3(0,0,1)},uMS:{value:0}};
+ const mat=new THREE.MeshPhysicalMaterial({color:'#F0D9A0',metalness:1,roughness:.12,clearcoat:.8,iridescence:.3,iridescenceIOR:1.6});
+ mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT,uAmp,uMS;uniform vec3 uM;\n'+NOISE+`
+   vec3 disp(vec3 p){vec3 n=normalize(p);float f=snoise(n*1.05+vec3(0.,uT*.3,uT*.18))*uAmp+snoise(n*2.2-uT*.2)*uAmp*.22;float d=distance(n,normalize(uM));f+=exp(-d*d*5.)*.45*uMS;return p+n*f;}`)
+  .replace('#include <beginnormal_vertex>',`vec3 dP=disp(position);vec3 tg=normalize(cross(normal,vec3(.0,1.,.013)));vec3 bt=normalize(cross(normal,tg));vec3 objectNormal=normalize(cross(disp(position+tg*.01)-dP,disp(position+bt*.01)-dP));`)
+  .replace('#include <begin_vertex>','vec3 transformed=dP;')};
+ const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,innerWidth<720?48:72),mat);sc.add(blob);
+ const shell=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.75,2)),new THREE.LineBasicMaterial({color:0x8FE3B8,transparent:true,opacity:.16}));sc.add(shell);
+ const N=220,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),ph=[];for(let i=0;i<N;i++){ph.push({r:1.9+Math.random()*.9,a:Math.random()*6.28,b:(Math.random()-.5)*2.4,s:.2+Math.random()*.5})}pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xE6CC92,size:.035,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(pts);
+ {const L=new THREE.DirectionalLight(0xfff0d0,2);L.position.set(3,3,4);sc.add(L)}const rim=new THREE.PointLight(0x8FE3B8,25,10);rim.position.set(-2.5,-1,1.5);sc.add(rim);
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),hitSphere=new THREE.Mesh(new THREE.SphereGeometry(1.35,32,16));let over=0,kick=0,spin=0;
+ c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObject(hitSphere);
+  if(h.length){U.uM.value.copy(h[0].point).applyMatrix4(new THREE.Matrix4().copy(blob.matrixWorld).invert());over=1}else over=0});
+ c.addEventListener('pointerleave',()=>over=0);c.addEventListener('click',()=>{kick=1;spin+=.6});
+ let last=performance.now();(function f(now){requestAnimationFrame(f);const dt=Math.min(.05,(now-last)/1000);last=now;if(vis.get(c)===false||document.hidden||!fit(r,cam,c))return;
+  U.uT.value+=dt*(reduce?.4:1)*(1+kick*2);kick*=.96;U.uMS.value+=(over-U.uMS.value)*.08;U.uAmp.value=.16+kick*.3;
+  spin*=.95;blob.rotation.y+=dt*.15+spin*.05;shell.rotation.y-=dt*.08;shell.rotation.x+=dt*.03;shell.scale.setScalar(1+kick*.15);
+  ph.forEach((q,i)=>{q.a+=dt*q.s*(1+kick*4);const rr=q.r+kick*1.2;pp.set([Math.cos(q.a)*rr,q.b*.6+Math.sin(q.a*2)*.1,Math.sin(q.a)*rr],i*3)});pg.attributes.position.needsUpdate=true;
+  r.render(sc,cam)})(last)}
+
+/* ===== LOCATION SHIELD GAME ===== */
+function shield(){const c=document.getElementById('shield3d');if(!c)return;const r=R(c);const sc=new THREE.Scene();sc.environment=env(r);sc.fog=new THREE.Fog(0x050A07,9,22);
+ const cam=new THREE.PerspectiveCamera(40,1,.1,60);cam.position.set(0,3.2,7.5);cam.lookAt(0,.6,0);
+ const box=new THREE.Mesh(new RoundedBoxGeometry(1.2,.42,.9,4,.12),new THREE.MeshPhysicalMaterial({color:'#17191B',metalness:.6,roughness:.3,clearcoat:1}));box.position.y=.21;sc.add(box);
+ const led=new THREE.Mesh(new THREE.BoxGeometry(.6,.03,.02),new THREE.MeshBasicMaterial({color:0x8FE3B8}));led.position.set(0,.24,.455);sc.add(led);
+ const logo=new THREE.Mesh(new THREE.CircleGeometry(.07,32),new THREE.MeshBasicMaterial({color:0xD8C08A}));logo.rotation.x=-Math.PI/2;logo.position.set(0,.425,0);sc.add(logo);
+ const grid=new THREE.PolarGridHelper(6,24,10,64,0x173828,0x0E2018);sc.add(grid);
+ const RAD=1.9,H=8;const hits=[];for(let i=0;i<H;i++)hits.push(new THREE.Vector4(0,0,0,-99));
+ const dU={uT:{value:0},uHits:{value:hits},uFlash:{value:0}};
+ const dome=new THREE.Mesh(new THREE.SphereGeometry(RAD,96,48,0,Math.PI*2,0,Math.PI/2),new THREE.ShaderMaterial({uniforms:dU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  vertexShader:`varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float uT,uFlash;uniform vec4 uHits[${H}];varying vec3 vP;varying vec3 vN;varying vec3 vV;
+   float hex(vec2 p){p.x*=1.1547;p.y+=mod(floor(p.x),2.)*.5;p=abs(fract(p)-.5);return abs(max(p.x*1.5+p.y,p.y*2.)-1.);}
+   void main(){float fr=pow(1.-abs(dot(vN,vV)),2.2);vec2 uv=vec2(atan(vP.z,vP.x)*3.2,vP.y*3.4);float h=smoothstep(.08,0.,hex(uv))*.35;
+   float rip=0.;for(int i=0;i<${H};i++){float age=uT-uHits[i].w;if(age<0.||age>1.6)continue;float d=distance(vP,uHits[i].xyz);rip+=smoothstep(.12,0.,abs(d-age*2.2))*exp(-age*2.4)*1.0+exp(-d*6.)*exp(-age*7.)*.8;}
+   float scan=smoothstep(.06,0.,abs(fract(vP.y*.5-uT*.35)-.5))*.25;
+   vec3 col=vec3(.56,.89,.72)*(fr*.9+h*(.35+fr)+scan*.6)+vec3(.95,.82,.55)*rip+vec3(.56,.89,.72)*uFlash*.4;float base=step(0.02,vP.y);
+   gl_FragColor=vec4(col,(fr*.7+h*.5+rip+scan*.4+uFlash*.2)*base);}`}));sc.add(dome);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(RAD-.03,RAD+.03,128),new THREE.MeshBasicMaterial({color:0x8FE3B8,transparent:true,opacity:.6,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;sc.add(ring);
+ sc.add(new THREE.HemisphereLight(0x8FE3B8,0x050A07,.8));const dl=new THREE.DirectionalLight(0xfff0d0,1.4);dl.position.set(3,5,4);sc.add(dl);
+ // trackers
+ const MAX=40,tG=new THREE.BufferGeometry(),tP=new Float32Array(MAX*3),tC=new Float32Array(MAX*3);tG.setAttribute('position',new THREE.BufferAttribute(tP,3));tG.setAttribute('color',new THREE.BufferAttribute(tC,3));
+ const dotC=document.createElement('canvas');dotC.width=dotC.height=64;const g2=dotC.getContext('2d');const rg=g2.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'#fff');rg.addColorStop(.35,'rgba(255,255,255,.6)');rg.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=rg;g2.fillRect(0,0,64,64);
+ const tM=new THREE.PointsMaterial({size:.32,map:new THREE.CanvasTexture(dotC),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});sc.add(new THREE.Points(tG,tM));
+ const T=[];for(let i=0;i<MAX;i++)T.push({on:false,p:new THREE.Vector3(),v:new THREE.Vector3(),dead:0,mine:false});
+ const red=new THREE.Color('#FF5A4E'),mineC=new THREE.Color('#FFD36B'),dim=new THREE.Color('#2a3a33');
+ let blocked=0,fired=0,thru=0,hi=0,flash=0;const elB=document.getElementById('shBlocked'),elY=document.getElementById('shYou'),elT=document.getElementById('shThru');
+ function spawn(from,mine){const t=T.find(q=>!q.on);if(!t)return;t.on=true;t.dead=0;t.mine=mine;t.p.copy(from);const tgt=new THREE.Vector3((Math.random()-.5)*.3,.3,(Math.random()-.5)*.3);t.v.copy(tgt.sub(from).normalize().multiplyScalar(mine?7.5:2.4+Math.random()*1.4))}
+ function randomFrom(){const a=Math.random()*Math.PI*2,e=.15+Math.random()*.9,d=9;return new THREE.Vector3(Math.cos(a)*d*Math.cos(e),.3+Math.sin(e)*d*.7,Math.sin(a)*d*Math.cos(e))}
+ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+ c.addEventListener('pointerdown',e=>{const b=c.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ndc,cam);
+  const o=cam.position.clone().add(ray.ray.direction.clone().multiplyScalar(1.2));const side=new THREE.Vector3(o.x*2.2,Math.max(.8,o.y),Math.min(o.z,5.5));
+  for(let k=0;k<3;k++)setTimeout(()=>spawn(side.clone().add(new THREE.Vector3((Math.random()-.5)*.6,(Math.random()-.5)*.4,(Math.random()-.5)*.6)),true),k*90);fired+=3;elY.textContent=fired});
+ let acc=0,last=performance.now(),ang=0,mx=0;c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=(e.clientX-b.left)/b.width*2-1});
+ (function f(now){requestAnimationFrame(f);const dt=Math.min(.05,(now-last)/1000);last=now;if(vis.get(c)===false||document.hidden||!fit(r,cam,c))return;dU.uT.value=now/1000;
+  acc+=dt;if(acc>(reduce?1.1:.45)){acc=0;spawn(randomFrom(),false)}
+  for(let i=0;i<MAX;i++){const t=T[i];if(!t.on){tP.set([0,-50,0],i*3);continue}
+   if(t.dead>0){t.dead-=dt;t.v.multiplyScalar(.96);t.p.addScaledVector(t.v,dt);if(t.dead<=0)t.on=false;const cc=dim.clone().lerp(new THREE.Color(1,1,1),Math.max(0,t.dead-.6));tC.set([cc.r,cc.g,cc.b],i*3)}
+   else{t.p.addScaledVector(t.v,dt);const d=t.p.length();const cc=t.mine?mineC:red;tC.set([cc.r,cc.g,cc.b],i*3);
+    if(d<RAD&&t.p.y>0){const n=t.p.clone().normalize();t.p.copy(n.clone().multiplyScalar(RAD));
+     {if(t.mine)flash=.6;t.v.reflect(n).multiplyScalar(.7);t.dead=1.3;blocked++;elB.textContent=blocked;hits[hi%H].set(t.p.x,t.p.y,t.p.z,now/1000);hi++}}
+    if(t.p.y<-.5||d>14)t.on=false}
+   tP.set([t.p.x,t.p.y,t.p.z],i*3)}
+  tG.attributes.position.needsUpdate=true;tG.attributes.color.needsUpdate=true;flash*=.92;dU.uFlash.value=flash;led.material.color.setHex(flash>.1?0xFFD36B:0x8FE3B8);
+  ang+=dt*(reduce?.03:.08);const R2=7.5;cam.position.x=Math.sin(ang+mx*.3)*R2*.5;cam.position.z=Math.cos(ang*.0)*R2;cam.lookAt(0,.6,0);dome.rotation.y+=dt*.05;r.render(sc,cam)})(last)}
+
+/* ===== 3D FOOTER LETTERS ===== */
+function foot(){const c=document.getElementById('foot3d');if(!c)return;const r=R(c);r.toneMappingExposure=1.45;const sc=new THREE.Scene();sc.environment=env(r);
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,20);
+ new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/optimer_bold.typeface.json',font=>{
+  const word='Junglewires',gold=new THREE.MeshPhysicalMaterial({color:'#D8C08A',metalness:1,roughness:.22,clearcoat:.6}),jade=new THREE.MeshPhysicalMaterial({color:'#8FE3B8',metalness:.9,roughness:.25});
+  const L=[];let x=0;const grp=new THREE.Group();sc.add(grp);
+  for(const ch of word){const g=new TextGeometry(ch,{font,size:1.6,height:.45,curveSegments:10,bevelEnabled:true,bevelThickness:.06,bevelSize:.04,bevelSegments:4});g.computeBoundingBox();const w=g.boundingBox.max.x-g.boundingBox.min.x;
+   g.translate(-w/2,0,-.22);const m=new THREE.Mesh(g,gold);m.position.x=x+w/2;grp.add(m);L.push({m,base:x+w/2,lift:0,rot:0});x+=w+.12}
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(.2,32,16),jade);dot.position.set(x+.15,.2,0);grp.add(dot);x+=.5;grp.position.x=-x/2;
+  {const L=new THREE.DirectionalLight(0xfff0d0,2);L.position.set(2,4,6);sc.add(L)}
+  const ray=new THREE.Raycaster(),nd=new THREE.Vector2(-9,-9),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),hp=new THREE.Vector3();
+  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();nd.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1)});c.addEventListener('pointerleave',()=>nd.set(-9,-9));
+  c.addEventListener('click',()=>L.forEach((l,i)=>setTimeout(()=>{l.rot+=Math.PI*2},i*60)));
+  c.classList.add('ready');let last=performance.now();
+  (function f(now){requestAnimationFrame(f);const dt=Math.min(.05,(now-last)/1000);last=now;if(vis.get(c)===false||document.hidden||!fit(r,cam,c))return;
+   const fov=cam.fov*Math.PI/180,needW=x*1.08;cam.position.z=Math.max(12,needW/2/Math.tan(fov/2)/cam.aspect);
+   ray.setFromCamera(nd,cam);const hit=ray.ray.intersectPlane(pl,hp);const t=now/1000;
+   L.forEach((l,i)=>{const wx=l.base+grp.position.x;const near=hit&&nd.x>-2?Math.exp(-Math.pow((hp.x-wx)/1.4,2)):0;l.lift+=(near*1.1-l.lift)*.12;
+    const wave=reduce?0:Math.sin(t*1.6-i*.45)*.18;l.m.position.y=wave+l.lift;l.m.rotation.x=-l.lift*.5;const tr=l.rot;l.m.rotation.y+=(tr-l.m.rotation.y)*.08});
+   dot.position.y=.2+(reduce?0:Math.abs(Math.sin(t*2.2))*.5);r.render(sc,cam)})(last)});}
+
+/* ===== HERO: click to explode ===== */
+{const h=document.getElementById('hero3d');if(h){let dx=0,dy=0;h.addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY});h.addEventListener('click',e=>{if(Math.hypot(e.clientX-dx,e.clientY-dy)<6)window.dispatchEvent(new CustomEvent('jw-burst'))})}}
+
+if(glOK){for(const f of[core,shield,foot]){try{f()}catch(e){console.warn(e)}}}
+</script>
+<script>
+/* holo card */
+{const card=document.getElementById('hcard');if(card){const fine=matchMedia('(hover:hover)').matches;
+ card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;card.classList.add('live');card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');card.style.setProperty('--ry',((x-.5)*22)+'deg');card.style.setProperty('--rx',((.5-y)*16)+'deg')});
+ card.addEventListener('pointerleave',()=>{card.classList.remove('live');card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg')});
+ card.addEventListener('click',()=>{card.classList.remove('live');card.classList.toggle('flip')});
+ if(!fine&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;(function a(){requestAnimationFrame(a);if(card.matches(':hover'))return;t+=.01;card.style.setProperty('--mx',(50+Math.sin(t)*40)+'%');card.style.setProperty('--my',(50+Math.cos(t*.7)*40)+'%')})()}}}
 </script>
 </body></html>
