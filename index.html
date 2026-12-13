@@ -191,7 +191,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
 @media(max-width:1000px){.hg,.aibox,.ab,.cta{grid-template-columns:minmax(0,1fr)}.stack{height:460px}.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.pg div:nth-child(4){border-left:0;padding-left:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.t3,.t4,.t2{grid-column:span 6}}
 @media(max-width:720px){nav a:not(.btn){display:none}.work{grid-template-columns:minmax(0,1fr)}.stack{height:360px}.c2{display:none}.c1{max-width:230px}}
 @media(max-width:560px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg div{border-left:0;padding-left:0}.uses,.steps,form,.facts{grid-template-columns:minmax(0,1fr)}.stack{height:300px}.s2{width:70%}}
-@media(prefers-reduced-motion:reduce){.s1,.s2,.c1,.c2,.orb,.orbring,.typing i,.rays,.mist,.vglow,.node{animation:none}html{scroll-behavior:auto}#ff{display:none}}
+@media(prefers-reduced-motion:reduce){.s1,.s2,.c1,.c2{animation:none}.vglow,.node,.rays,.mist{animation-duration:12s}html{scroll-behavior:auto}}
 
 .cb-btn{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;color:#03241A;background:linear-gradient(135deg,#5CFFB0,#C6FF4D);box-shadow:0 0 0 6px rgba(92,255,176,.12),0 18px 40px -12px rgba(92,255,176,.7);transition:transform .2s}
 .cb-btn:hover{transform:translateY(-2px)}
@@ -412,7 +412,12 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <h2 data-r>Where you go should <em>stay yours.</em></h2>
       <p class="intro">Ever visit a place, get home, and suddenly your feed is full of it? That's your phone quietly sharing your location with ad networks. Location Shield is a small privacy box for your home or office, plus a private tunnel for your phone, that blocks location trackers wherever you are.</p>
       <p class="intro" style="font-size:15px">Plug it in, scan a QR code on your phone, done. It blocks third-party trackers and data brokers; apps you've given location permission to (like Maps or Instagram) still follow their own settings, and we'll show you how to lock those down too.</p>
-      <div class="row" style="margin-top:30px"><a class="btn w" href="mailto:hello@junglewires.com?subject=Location%20Shield%20waitlist&amp;body=Add%20me%20to%20the%20Location%20Shield%20waitlist.%0A%0AName%3A%20%0AHome%20or%20business%3A%20">Join the waitlist</a></div>
+      <form class="wl" id="wl" novalidate aria-label="Join the Location Shield waitlist">
+        <input id="wl-name" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input id="wl-email" type="email" placeholder="Email address" autocomplete="email" required aria-label="Email address">
+        <button class="btn w" type="submit">Join the waitlist</button>
+        <p class="wl-out" id="wl-out" role="status" hidden></p>
+      </form>
       <div class="shield-wrap"><canvas id="shield3d" aria-label="Game: tap to fire trackers at the Location Shield and try to get one through."></canvas>
         <div class="sh-hud"><span><b id="shBlocked">0</b> trackers blocked</span><span class="sh-you">You: <b id="shYou">0</b> fired · <b id="shThru">0</b> got through</span></div>
         <span class="sh-hint">Tap anywhere to fire a tracker. Can you get past it?</span></div>
@@ -482,7 +487,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
         </select>
       </label>
       <label class="full">Tell us about your business<textarea id="f-msg" rows="4" placeholder="What you do, how many people, and what's slowing you down."></textarea></label>
-      <div class="full"><button class="btn d" type="submit">Send by email</button></div>
+      <div class="full"><button class="btn d" type="submit">Send message</button></div>
       <div id="out" class="out" hidden></div>
     </form>
   </div>
@@ -505,6 +510,10 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
   <form class="cb-f" id="cbForm" autocomplete="off"><input id="cbIn" type="text" placeholder="Type a message…" aria-label="Message"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
+<script>
+window.jwSend=(subject,fields)=>fetch('https://formsubmit.co/ajax/hello@junglewires.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+ body:JSON.stringify(Object.assign({_subject:subject,_template:'table',_captcha:'false'},fields))}).then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw new Error(j.message||'Send failed');return j});
+</script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -559,7 +568,7 @@ let last=0;function tick(t){if(document.hidden){requestAnimationFrame(tick);retu
  for(const f of flies){f.a+=(Math.random()-.5)*.25;f.x+=Math.cos(f.a)*f.s;f.y+=Math.sin(f.a)*f.s-.05;if(f.x<-10)f.x=FW+10;if(f.x>FW+10)f.x=-10;if(f.y<-10)f.y=FH+10;if(f.y>FH+10)f.y=-10;
   const g=(Math.sin(t/1100+f.p)+1)/2,al=.08+g*.5,R=f.r*6;const gr=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,R);gr.addColorStop(0,`rgba(${f.c},${al})`);gr.addColorStop(.25,`rgba(${f.c},${al*.5})`);gr.addColorStop(1,`rgba(${f.c},0)`);cx.fillStyle=gr;cx.beginPath();cx.arc(f.x,f.y,R,0,6.28);cx.fill()}
  requestAnimationFrame(tick)}
-if(!reduce)requestAnimationFrame(tick);
+if(reduce)flies.forEach(f=>f.s*=.5);requestAnimationFrame(tick);
 
 
 const fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -583,8 +592,11 @@ form.addEventListener('submit',e=>{
   if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)){show('err','Please add your name and a valid email so we can reply.');return}
   const body=`Name: ${d.name}\nBusiness: ${d.business}\nEmail: ${d.email}\nPhone: ${d.phone}\nNeed: ${d.need}\n\n${d.message}`;
   const mail='mailto:hello@junglewires.com?subject='+encodeURIComponent('Junglewires inquiry: '+d.need)+'&body='+encodeURIComponent(body);
-  show('',`Thanks, ${esc(d.name)}! Your message is ready. <a href="${esc(mail)}">Tap here to send it by email</a>. If your email app doesn't open, write to hello@junglewires.com.`);
-  try{const a=document.createElement('a');a.href=mail;a.click()}catch(err){}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='Sending…';
+  window.jwSend('Website inquiry: '+d.need,{Name:d.name,Business:d.business||'-',email:d.email,Phone:d.phone||'-',Need:d.need,Message:d.message||'-',Source:'Contact form'})
+   .then(()=>{show('',`Thanks, ${esc(d.name)}! Your message was sent. We'll reply to ${esc(d.email)} within one business day.`);form.querySelectorAll('input,textarea').forEach(i=>i.value='')})
+   .catch(()=>show('err',`Sorry, that didn't go through. <a href="${esc(mail)}">Send it by email instead</a>, or write to hello@junglewires.com.`))
+   .finally(()=>{btn.disabled=false;btn.textContent=old});
 });
 }
 
@@ -687,8 +699,12 @@ function leadStep(raw){const t=L(),v=raw.trim();
   const body=`Name: ${lead.name}\nBusiness: ${lead.biz||'-'}\nEmail: ${lead.email}\nNeed: ${lead.need}\n\nSent from the Junglewires website chat.`;
   const mail='mailto:'+EMAIL+'?subject='+encodeURIComponent('Free consultation request: '+lead.need)+'&body='+encodeURIComponent(body);
   try{document.getElementById('f-name').value=lead.name;document.getElementById('f-biz').value=lead.biz||'';document.getElementById('f-email').value=lead.email}catch(e){}
-  lead=null;const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  return botSay(t.done(n),es?["¿Algo más?"]:["Ask something else"],safe(t.done(n))+`<br><br><a href="${safe(mail)}">${safe(t.sendLink)} →</a><br><small style="color:var(--mut)">${es?'¿No abre tu correo? Escribe a':'Email app not opening? Write to'} ${EMAIL}</small>`)}}
+  const lead_name=lead.name,lead_biz=lead.biz,lead_email=lead.email,lead_need=lead.need;lead=null;const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ok=es?`¡Listo, ${n}! Recibimos tu solicitud y te escribimos en un día hábil.`:`Done, ${n}! Your request was sent. We'll email you within one business day.`;
+  window.jwSend((es?'Consulta gratis: ':'Free consultation request: ')+lead_need,{Name:lead_name,Business:lead_biz||'-',email:lead_email,Need:lead_need,Language:es?'Español':'English',Source:'Website chat'})
+   .then(()=>botSay(ok,es?["¿Algo más?"]:["Ask something else"]))
+   .catch(()=>botSay(t.done(n),es?["¿Algo más?"]:["Ask something else"],safe(t.done(n))+`<br><br><a href="${safe(mail)}">${safe(t.sendLink)} →</a><br><small style="color:var(--mut)">${es?'¿No abre tu correo? Escribe a':'Email app not opening? Write to'} ${EMAIL}</small>`));
+  return}}
 function send(text){const v=String(text).trim();if(!v)return;if(!started){started=true}if(!lead&&isEs(v))es=true;add(v,'me');chips([]);reply(v)}
 $('cbForm').addEventListener('submit',e=>{e.preventDefault();send(inp.value);inp.value=''});
 function toggle(o){box.hidden=!o;openB.setAttribute('aria-expanded',String(o));if(o){if(!log.children.length)botSay(L().hi,L().chips);setTimeout(()=>inp.focus(),50)}}
@@ -843,7 +859,7 @@ footer{padding-top:64px}
 @keyframes fadeup{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(max-width:720px){.h1p{font-size:clamp(44px,12vw,64px)}.mq span{font-size:26px}.fwm{margin-bottom:24px}}
-@media(prefers-reduced-motion:reduce){.h1p .w,.hi{animation:none;transform:none;opacity:1}[data-r]{opacity:1;transform:none;filter:none;transition:none}.mq{animation:none}.btn.w::after{display:none}}
+@media(prefers-reduced-motion:reduce){.h1p .w,.hi{animation:none;transform:none;opacity:1}[data-r]{opacity:1;transform:none;filter:none;transition:none}.mq{animation-duration:90s}.btn.w::after{display:none}}
 </style>
 
 <script>
@@ -1170,7 +1186,7 @@ const cv=document.getElementById('parts');if(cv){const x=cv.getContext('2d');let
 #glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(closest-side,rgba(216,192,138,.09),rgba(143,227,184,.03) 50%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .5s;will-change:transform}
 body.glow-on #glow{opacity:1}
 @media(max-width:720px){.lbD{min-height:440px}.ring{width:150px;height:190px}.rc{transform:rotateY(calc(var(--i)*45deg)) translateZ(225px);padding:16px}.rc b{font-size:34px}.rc h4{font-size:17px}.rc span{font-size:12px}.flight{height:300vh}.fl-cap{bottom:7vh}}
-@media(prefers-reduced-motion:reduce){.fl-l{transition:none}#glow{display:none}}
+@media(prefers-reduced-motion:reduce){.fl-l{transition:none}}
 </style>
 
 <script>
@@ -1187,7 +1203,7 @@ if(wrap&&ring){const cards=[...ring.children];let a=0,v=0,down=false,lx=0,vis=tr
   ring.style.transform=`translateZ(${-R()}px) rotateX(-6deg) rotateY(${a}deg)`;
   cards.forEach((c,i)=>{const ang=((i*45+a)%360+360)%360;const f=Math.cos(ang*Math.PI/180);c.style.opacity=(.25+.75*Math.max(0,(f+.3)/1.3)).toFixed(3)})})()}
 const glow=document.getElementById('glow');
-if(glow&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y;document.body.classList.add('glow-on');
+if(glow&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y;document.body.classList.add('glow-on');
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
  (function t(){requestAnimationFrame(t);gx+=(x-gx)*.12;gy+=(y-gy)*.12;glow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`})()}
 }
@@ -1335,7 +1351,7 @@ function foot(){const c=document.getElementById('foot3d');if(!c)return;const r=R
    const fov=cam.fov*Math.PI/180,needW=x*1.08;cam.position.z=Math.max(12,needW/2/Math.tan(fov/2)/cam.aspect);
    ray.setFromCamera(nd,cam);const hit=ray.ray.intersectPlane(pl,hp);const t=now/1000;
    L.forEach((l,i)=>{const wx=l.base+grp.position.x;const near=hit&&nd.x>-2?Math.exp(-Math.pow((hp.x-wx)/1.4,2)):0;l.lift+=(near*1.1-l.lift)*.12;
-    const wave=reduce?0:Math.sin(t*1.6-i*.45)*.18;l.m.position.y=wave+l.lift;l.m.rotation.x=-l.lift*.5;const tr=l.rot;l.m.rotation.y+=(tr-l.m.rotation.y)*.08});
+    const wave=Math.sin(t*(reduce?.8:1.6)-i*.45)*(reduce?.1:.18);l.m.position.y=wave+l.lift;l.m.rotation.x=-l.lift*.5;const tr=l.rot;l.m.rotation.y+=(tr-l.m.rotation.y)*.08});
    dot.position.y=.2+(reduce?0:Math.abs(Math.sin(t*2.2))*.5);r.render(sc,cam)})(last)});}
 
 /* ===== HERO: click to explode ===== */
@@ -1350,5 +1366,27 @@ if(glOK){for(const f of[core,shield,foot]){try{f()}catch(e){console.warn(e)}}}
  card.addEventListener('pointerleave',()=>{card.classList.remove('live');card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg')});
  card.addEventListener('click',()=>{card.classList.remove('live');card.classList.toggle('flip')});
  if(!fine&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;(function a(){requestAnimationFrame(a);if(card.matches(':hover'))return;t+=.01;card.style.setProperty('--mx',(50+Math.sin(t)*40)+'%');card.style.setProperty('--my',(50+Math.cos(t*.7)*40)+'%')})()}}}
+</script>
+
+<style id="forms">
+.wl{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
+.wl input{flex:1 1 170px;min-height:48px;border-radius:999px;background:rgba(243,240,232,.05);border:1px solid var(--line2);color:var(--ink);padding:0 18px;font-size:16px}
+.wl input::placeholder{color:var(--dim)}
+.wl input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,192,138,.15);outline:none}
+.wl .btn{flex:none}
+.wl-out{flex-basis:100%;margin:6px 0 0;font-size:15px;color:var(--ok)}
+.wl-out.err{color:#FFB4A8}.wl-out a{color:var(--gold)}
+.wl.done input,.wl.done .btn{display:none}
+</style>
+<script>
+{const f=document.getElementById('wl');if(f){const out=document.getElementById('wl-out');
+ f.addEventListener('submit',e=>{e.preventDefault();const name=f.querySelector('#wl-name').value.trim(),email=f.querySelector('#wl-email').value.trim();
+  const say=(c,h)=>{out.className='wl-out '+c;out.innerHTML=h;out.hidden=false};
+  if(!/^\S+@\S+\.\S+$/.test(email)){say('err','Please enter a valid email address.');return}
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Joining…';
+  window.jwSend('Location Shield waitlist: '+(name||email),{Name:name||'-',email,Source:'Location Shield waitlist'})
+   .then(()=>{f.classList.add('done');say('',`You're on the list${name?', '+name.replace(/[<>&"]/g,''):''}! We'll email you when Location Shield is ready.`)})
+   .catch(()=>{say('err',`Sorry, that didn't go through. Email <a href="mailto:hello@junglewires.com?subject=Location%20Shield%20waitlist">hello@junglewires.com</a> and we'll add you.`)})
+   .finally(()=>{b.disabled=false;b.textContent='Join the waitlist'})})}}
 </script>
 </body></html>
