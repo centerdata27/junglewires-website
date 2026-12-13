@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Junglewires</title>
-<meta name="claude:search" content="Business website for Junglewires, a Brooklyn tech studio that sets up IT, introduces new businesses to AI, and builds websites and custom apps. Jungle-tech themed dark green landing page with layered leaf silhouettes, glowing circuit vines, fireflies and mist, with real project screenshots in browser frames, a bento grid of services with small interface previews, selected work, a process, an about section and a contact form. Also known as an agency site, portfolio or studio homepage.">
+<meta name="claude:search" content="Business website for Junglewires, a Brooklyn tech studio that sets up IT, introduces new businesses to AI, and builds websites and custom apps, plus Location Shield, a coming-soon location privacy box. Jungle-tech themed dark green landing page with layered leaf silhouettes, glowing circuit vines, fireflies and mist, with real project screenshots in browser frames, a bento grid of services with small interface previews, selected work, a process, an about section and a contact form. Also known as an agency site, portfolio or studio homepage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -247,7 +247,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
     <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
-      <a href="#ai">AI</a>
+      <a href="#ai">AI</a><a href="#privacy">Privacy</a>
       <a href="#about">Why us</a>
       <a class="btn w" href="#contact">Contact</a>
     </nav>
@@ -388,6 +388,19 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
   </div>
 </section>
 
+<section class="sec pad" id="privacy" style="padding-top:0">
+  <div class="wrap aibox" style="background:radial-gradient(ellipse at 100% 0%,rgba(198,255,77,.14),rgba(198,255,77,0) 55%),var(--bg2)">
+    <div>
+      <p class="kick">Coming soon · Location Shield</p>
+      <h2>Where you go should stay yours.</h2>
+      <p class="intro">Ever visit a place, get home, and suddenly your feed is full of it? That's your phone quietly sharing your location with ad networks. Location Shield is a small privacy box for your home or office, plus a private tunnel for your phone, that blocks location trackers wherever you are.</p>
+      <p class="intro" style="font-size:15px">Plug it in, scan a QR code on your phone, done. It blocks third-party trackers and data brokers; apps you've given location permission to (like Maps or Instagram) still follow their own settings, and we'll show you how to lock those down too.</p>
+      <div class="row" style="margin-top:30px"><a class="btn w" href="mailto:hello@junglewires.com?subject=Location%20Shield%20waitlist&amp;body=Add%20me%20to%20the%20Location%20Shield%20waitlist.%0A%0AName%3A%20%0AHome%20or%20business%3A%20">Join the waitlist</a></div>
+    </div>
+    <div class="uses"><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>Blocks location trackers</b><span>Stops hidden ad and data-broker trackers inside apps from sending where you've been.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0M12 12v8"/></svg><b>Works away from home</b><span>Your phone tunnels back through the box, so you're covered at the park, the track or the office.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>Hides your real IP</b><span>Websites and ad networks can't pin your location from your internet connection.</span></div><div class="use"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg><b>See what was blocked</b><span>A simple dashboard shows which apps tried to share your location, and what got stopped.</span></div></div>
+  </div>
+</section>
+
 <section class="sec pad" id="process" style="padding-top:0">
   <div class="wrap">
     <p class="kick">How it works</p>
@@ -440,6 +453,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
           <option>A website</option>
           <option>A custom app</option>
           <option>Training (video or in person)</option>
+          <option>Location Shield (privacy box waitlist)</option>
           <option>Not sure yet, let's talk</option>
         </select>
       </label>
@@ -556,7 +570,8 @@ const log=$('cbLog'),chipsEl=$('cbChips'),box=$('cb'),openB=$('cbOpen'),inp=$('c
 let es=false,lead=null,started=false;
 const T={
  en:{hi:"Hi! 👋 I'm the Junglewires assistant. I can tell you about our services, how we help new businesses start with AI, or set up a free consultation. What can I help with?",
-  chips:["What do you offer?","Help me start with AI","I need a website","IT setup & support","Custom app","Team training","How much does it cost?","Book a free consultation"],
+  privacy:"Location Shield is our upcoming privacy box. It sits on your home or office internet, and your phone connects back to it with a private tunnel, so location trackers and data brokers get blocked wherever you are. A simple dashboard shows what was stopped. Apps you've given location permission to still follow their own settings, and we'll help you lock those down. Want to join the waitlist?",
+  chips:["What do you offer?","Help me start with AI","I need a website","IT setup & support","Custom app","Team training","Location privacy","How much does it cost?","Book a free consultation"],
   svc:"We help businesses with five things:\n• IT setup & support: computers, Wi-Fi, business email, security and backups\n• AI for your business: a plain-English intro, then AI that answers customers, writes and handles busywork\n• Websites: fast, phone-first sites with booking and contact forms\n• Custom apps: tools built around how you work\n• Training: video lessons and in-person sessions for your team\n\nWhich one are you interested in?",
   ai:"Great choice. Our AI starter process:\n1. A free call to find the busywork AI can take off your plate\n2. We set up the right tools for your budget (often ones you already pay for)\n3. We train your team to use them safely\n\nCommon wins: answering customer messages, booking appointments, writing emails and posts, and organizing paperwork. Want to book a free AI consultation?",
   web:"We build custom websites, not templates. Every site is designed for phones first and can include online booking, contact forms, a chat assistant like me, and your Google Business Profile so locals find you. Want to talk about your site?",
@@ -581,7 +596,8 @@ const T={
   yes:["yes","yeah","yep","sure","ok","okay","please","book","let's","lets","definitely"],
   skip:"skip"},
  es:{hi:"¡Hola! 👋 Soy el asistente de Junglewires. Puedo contarte sobre nuestros servicios, cómo ayudamos a negocios nuevos a empezar con IA, o agendar una consulta gratis. ¿En qué te ayudo?",
-  chips:["¿Qué servicios ofrecen?","Quiero empezar con IA","Necesito una página web","Soporte de IT","Entrenamiento","¿Cuánto cuesta?","Agendar consulta gratis"],
+  privacy:"Location Shield es nuestra caja de privacidad que viene pronto. Se conecta al internet de tu casa u oficina, y tu celular se conecta a ella con un túnel privado, así se bloquean los rastreadores de ubicación y los vendedores de datos donde estés. Un panel sencillo te muestra lo que se bloqueó. Las apps a las que les diste permiso de ubicación siguen sus propios ajustes, y te ayudamos a configurarlas. ¿Quieres unirte a la lista de espera?",
+  chips:["¿Qué servicios ofrecen?","Quiero empezar con IA","Necesito una página web","Soporte de IT","Entrenamiento","Privacidad de ubicación","¿Cuánto cuesta?","Agendar consulta gratis"],
   svc:"Ayudamos a negocios con cinco cosas:\n• IT: computadoras, Wi-Fi, correo empresarial, seguridad y respaldos\n• IA para tu negocio: una introducción sencilla y luego IA que responde clientes, escribe y hace tareas repetitivas\n• Páginas web: rápidas, hechas para el celular, con reservas y formularios\n• Apps a la medida: herramientas hechas a tu manera\n• Entrenamiento: videos y clases en persona para tu equipo\n\n¿Cuál te interesa?",
   ai:"¡Excelente! Así empezamos con IA:\n1. Una llamada gratis para encontrar el trabajo repetitivo que la IA puede hacer\n2. Configuramos las herramientas correctas para tu presupuesto\n3. Entrenamos a tu equipo para usarlas de forma segura\n\n¿Quieres agendar una consulta gratis?",
   web:"Hacemos páginas web a la medida, no plantillas. Diseñadas primero para el celular, con reservas en línea, formularios, un asistente de chat como yo y tu perfil de Google Business. ¿Hablamos de tu página?",
@@ -621,6 +637,7 @@ function reply(raw){const q=norm(raw);const t=L();
  lastOffer=false;
  if(has(q,['espanol','spanish','hablas','habla'])){es=true;return botSay(T.es.hi,T.es.chips)}
  if(has(q,['english','ingles'])){es=false;return botSay(T.en.hi,T.en.chips)}
+ if(has(q,['privacy','privacidad','tracking','tracker','track my','vpn','shield','location data','location privacy','rastre','ubicacion','waitlist','lista de espera'])){lastOffer=true;return botSay(t.privacy,es?["Sí, unirme","Ver servicios"]:["Yes, join the waitlist","See services"])}
  if(has(q,['book','consult','appointment','schedule','agendar','cita','start a project','get started','hire'])){return startLead()}
  if(has(q,['price','cost','how much','pricing','quote','budget','precio','cuesta','cuanto','cobran'])){lastOffer=true;return botSay(t.price,es?["Sí, agendar","Ver servicios"]:["Yes, book it","See services"])}
  if(has(q,['train','training','video','course','lesson','workshop','teach','learn','in person','in-person','onboard','entren','curso','clase','taller','aprender','en persona'])){lastOffer=true;return botSay(t.train,es?["Sí, agendar","¿Cuánto cuesta?"]:["Yes, book it","How much does it cost?"])}
