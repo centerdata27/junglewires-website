@@ -252,7 +252,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#backend">Backend</a><a href="#work">3D Lab</a>
+      <a href="#backend">Backend</a><a href="#work">3D Lab</a><a href="#live">Live</a>
       <a href="#ai">AI</a><a href="#privacy">Privacy</a>
       <a href="#about">Why us</a>
       <a class="btn w" href="#contact">Contact</a>
@@ -461,6 +461,49 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
   </div>
 </section>
 
+<section class="sec pad" id="live" style="padding-top:0">
+  <style>
+    #plaza{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line2);background:#04100B}
+    #plaza .pz-stage{position:relative;height:min(560px,70vh);min-height:400px;outline:none;cursor:pointer;touch-action:manipulation}
+    #plaza .pz-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
+    #plaza canvas{display:block;width:100%;height:100%}
+    #plaza .pz-hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+    #plaza .pz-box{background:rgba(4,16,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;pointer-events:auto}
+    #plaza .pz-count{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+    #plaza .pz-count::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+    #plaza .pz-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-width:340px}
+    #plaza .pz-list li{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);padding:3px 9px;border:1px solid var(--line2);border-radius:999px}
+    #plaza .pz-list i{width:9px;height:9px;border-radius:50%}
+    #plaza .pz-status{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+    #plaza .pz-status[data-state=on]{color:var(--ac)}
+    #plaza .pz-status[data-state=off]{color:var(--gold,#D8C08A);text-transform:none;letter-spacing:0;font-weight:500;max-width:220px}
+    #plaza .pz-bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+    #plaza .pz-btns{display:flex;gap:8px;pointer-events:auto}
+    #plaza .pz-btns button{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:rgba(4,16,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+    #plaza .pz-btns button:hover{border-color:var(--ac)}
+    #plaza .pz-btns button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+    #plaza .pz-hint{font-size:13px;color:var(--mut);background:rgba(4,16,11,.6);border-radius:10px;padding:6px 10px}
+    @media(max-width:600px){#plaza .pz-hud{flex-direction:column}#plaza .pz-list{max-width:none}#plaza .pz-hint{display:none}}
+  </style>
+  <div class="wrap">
+    <p class="kick" data-r>Live now</p>
+    <h2 data-r>You're not alone <em>in here.</em></h2>
+    <p class="intro" data-r>Everyone on this page right now shows up below as a little explorer, each in their own color. Walk around and wave hello. No sign-up and no tracking: you get a random animal name, and you disappear when you leave.</p>
+    <div id="plaza" data-r>
+      <div class="pz-stage" tabindex="0" role="application" aria-label="Live 3D plaza. Use arrow keys or W A S D to walk, E to wave, space to jump. Or tap the ground to walk there.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="pz-hud">
+          <div class="pz-box"><div class="pz-count" aria-live="polite">Connecting…</div><ul class="pz-list" aria-label="People here now"></ul></div>
+          <div class="pz-box"><span class="pz-status" data-state="wait">Connecting…</span></div>
+        </div>
+        <div class="pz-bar">
+          <div class="pz-btns"><button type="button" data-emote="wave">👋 Wave</button><button type="button" data-emote="jump">Jump</button></div>
+          <span class="pz-hint">Tap the ground to walk, or use arrow keys</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="sec pad" id="ai" style="padding-top:0">
   <div class="wrap aibox">
     <div>
@@ -1874,4 +1917,5 @@ const cv=document.getElementById('beat');if(cv){const x=cv.getContext('2d');let 
   x.globalAlpha=1;x.globalCompositeOperation='source-over'})(0)}
 }
 </script>
+<script type="module" src="./live/plaza.js"></script>
 </body></html>
