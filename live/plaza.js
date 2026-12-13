@@ -3,6 +3,7 @@
 // section is on screen. No names, accounts or tracking: each visitor gets a
 // random animal name and their own color, and disappears when they leave.
 import * as THREE from 'three';
+import { buildAnimal, SPECIES } from './animals.js';
 
 const DEFAULT_URL = 'wss://junglewires-live.0kevindelacruz0.workers.dev/plaza';
 const root = document.getElementById('plaza');
@@ -43,56 +44,27 @@ function makeLabel(text, you) {
 }
 
 function makeAvatar(p, you) {
-  const col = colorFor(p.slot);
+  const a = buildAnimal(p.name, colorFor(p.slot));
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.45, metalness: 0.05 });
-  const headMat = new THREE.MeshStandardMaterial({ color: col.clone().offsetHSL(0, -0.05, 0.08), roughness: 0.4 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.42, 6, 16), mat);
-  body.position.y = 0.6;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 16), headMat);
-  head.position.y = 1.2;
-  const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
-  const black = new THREE.MeshBasicMaterial({ color: 0x0a0f0c });
-  for (const sx of [-0.1, 0.1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), white);
-    eye.position.set(sx, 1.24, 0.24);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), black);
-    pupil.position.set(sx, 1.24, 0.31);
-    g.add(eye, pupil);
-  }
-  const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8),
-    new THREE.MeshStandardMaterial({ color: 0x7ddc6a, roughness: 0.5 }));
-  leaf.scale.set(1, 0.35, 0.6); leaf.position.set(0.06, 1.52, 0); leaf.rotation.z = -0.5;
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 6),
-    new THREE.MeshStandardMaterial({ color: 0x5aa64c }));
-  stem.position.set(0, 1.47, 0);
-  const armGeo = new THREE.CapsuleGeometry(0.07, 0.28, 4, 8);
-  const armL = new THREE.Group(); const armR = new THREE.Group();
-  const aL = new THREE.Mesh(armGeo, mat); aL.position.y = -0.18; armL.add(aL);
-  const aR = new THREE.Mesh(armGeo, mat); aR.position.y = -0.18; armR.add(aR);
-  armL.position.set(-0.36, 0.88, 0); armR.position.set(0.36, 0.88, 0);
-  armL.rotation.z = 0.15; armR.rotation.z = -0.15;
-  const legGeo = new THREE.CapsuleGeometry(0.08, 0.16, 4, 8);
-  const legL = new THREE.Mesh(legGeo, mat); legL.position.set(-0.13, 0.16, 0);
-  const legR = new THREE.Mesh(legGeo, mat); legR.position.set(0.13, 0.16, 0);
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24),
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.48, 24),
     new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.01;
-  const rig = new THREE.Group();
-  rig.add(body, head, leaf, stem, armL, armR, legL, legR);
-  for (const c of g.children.slice()) { g.remove(c); rig.add(c); }
-  g.add(rig, shadow);
+  g.add(a.rig, shadow);
   if (you) {
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.58, 40),
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.66, 40),
       new THREE.MeshBasicMaterial({ color: 0x5cffb0, transparent: true, opacity: 0.8, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02;
     g.add(ring);
   }
-  g.add(makeLabel(you ? `You · ${p.name}` : p.name, you));
-  g.scale.setScalar(1.35);
+  const label = makeLabel(you ? `You · ${p.name}` : p.name, you);
+  label.position.y = a.label + 0.3;
+  g.add(label);
+  g.scale.setScalar(1.3);
   g.position.set(p.x, 0, p.z);
   g.rotation.y = p.r || 0;
-  return { g, rig, armL, armR, legL, legR, p: { ...p }, target: { x: p.x, z: p.z, r: p.r || 0 },
+  for (const L of a.legs) L.rest = { x: L.g.rotation.x, z: L.g.rotation.z };
+  for (const A of [a.armL, a.armR, a.waveArm]) if (A) A.userData.rest = { x: A.rotation.x, z: A.rotation.z };
+  return { g, a, rig: a.rig, p: { ...p }, target: { x: p.x, z: p.z, r: p.r || 0 },
     anim: p.a || 0, animT: 0, walk: 0 };
 }
 
@@ -203,7 +175,7 @@ function start(root) {
 
   function renderList() {
     const n = people.size;
-    countEl.textContent = n === 1 ? (solo ? 'Just you (offline)' : 'Just you right now') : `${n} people here now`;
+    countEl.textContent = n === 0 ? 'Connecting…' : n === 1 ? (solo ? 'Just you (offline)' : 'Just you right now') : `${n} people here now`;
     const items = [...people.values()].sort((a, b) => (b === me) - (a === me) || a.p.slot - b.p.slot);
     listEl.innerHTML = '';
     for (const av of items.slice(0, 12)) {
@@ -225,7 +197,7 @@ function start(root) {
     if (solo && me) { setStatus(msg, 'off'); return; }
     solo = true;
     clearPeople();
-    addPerson({ id: 'me', slot: 0, name: 'Explorer', x: 0, z: 3, r: 0, a: 0 }, true);
+    addPerson({ id: 'me', slot: 0, name: SPECIES[Math.floor(Math.random() * SPECIES.length)], x: 0, z: 3, r: 0, a: 0 }, true);
     setStatus(msg, 'off');
   }
 
@@ -324,25 +296,39 @@ function start(root) {
   const angleLerp = (a, b, t) => { let d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI; if (d < -Math.PI) d += Math.PI * 2; return a + d * t; };
 
   function animateAvatar(av, dt, moving) {
-    av.walk += dt * (moving ? 9 : 0);
+    const a = av.a;
+    av.walk += dt * (moving ? 9 * (a.speed || 1) : 0);
+    for (const L of a.legs) {
+      L.g.rotation.x = L.rest.x + (moving ? Math.sin(av.walk + L.phase) * L.amp : 0);
+      L.g.rotation.z = L.rest.z;
+    }
     const sw = moving ? Math.sin(av.walk) : 0;
-    av.legL.position.z = sw * 0.12; av.legR.position.z = -sw * 0.12;
-    av.armL.rotation.x = -sw * 0.6; av.armR.rotation.x = sw * 0.6;
-    av.armR.rotation.z = -0.15;
-    let y = moving && !reduce ? Math.abs(Math.sin(av.walk)) * 0.06 : 0;
-    if (av.anim === 2) { // wave
+    const restArm = (A) => { if (A) { A.rotation.x = A.userData.rest.x; A.rotation.z = A.userData.rest.z; } };
+    restArm(a.armL); restArm(a.armR);
+    if (a.kind === 'biped') { a.armL.rotation.x = -sw * 0.6; a.armR.rotation.x = sw * 0.6; }
+    if (a.kind === 'bird' && moving) { a.armL.rotation.z = a.armL.userData.rest.z + Math.abs(sw) * 0.25; a.armR.rotation.z = a.armR.userData.rest.z - Math.abs(sw) * 0.25; }
+    if (a.tail) a.tail.rotation.z = Math.sin(performance.now() / 300 + av.p.slot) * (reduce ? 0 : 0.25);
+    let y = 0;
+    if (moving && !reduce) y = a.hop ? Math.abs(Math.sin(av.walk * 0.5)) * 0.3 : Math.abs(Math.sin(av.walk)) * 0.05;
+    if (av.anim === 2) { // wave hello
       av.animT += dt;
-      av.armR.rotation.z = -2.6 + Math.sin(av.animT * 14) * 0.35;
-      av.armR.rotation.x = 0;
-      if (av.animT > 1.3) av.anim = 0;
+      const t = av.animT;
+      if (a.kind === 'bird') { // flap both wings
+        a.armL.rotation.z = 0.2 + Math.abs(Math.sin(t * 16)) * 1.3; a.armR.rotation.z = -0.2 - Math.abs(Math.sin(t * 16)) * 1.3;
+      } else if (a.armR) {
+        a.armR.rotation.z = -2.6 + Math.sin(t * 14) * 0.35; a.armR.rotation.x = 0;
+      } else if (a.waveArm) { // lift a front paw
+        a.waveArm.rotation.x = -1.4 + Math.sin(t * 14) * 0.3;
+      }
+      if (t > 1.3) { av.anim = 0; restArm(a.armL); restArm(a.armR); if (a.waveArm) a.waveArm.rotation.x = a.waveArm.userData.rest.x; }
     } else if (av.anim === 3) { // jump
       av.animT += dt;
       const t = av.animT / 0.6;
       y = t < 1 ? Math.sin(t * Math.PI) * 0.9 : 0;
-      av.armL.rotation.z = 0.15 + (t < 1 ? 1.2 : 0); av.armR.rotation.z = -0.15 - (t < 1 ? 1.2 : 0);
-      if (t >= 1) { av.anim = 0; av.armL.rotation.z = 0.15; }
+      if (t < 1 && a.armL) { a.armL.rotation.z = a.armL.userData.rest.z + 1.2; a.armR.rotation.z = a.armR.userData.rest.z - 1.2; }
+      if (t >= 1) { av.anim = 0; restArm(a.armL); restArm(a.armR); }
     }
-    if (!reduce && !moving && av.anim === 0) y += Math.sin(performance.now() / 600 + av.p.slot) * 0.015;
+    if (!reduce && !moving && av.anim === 0) y += Math.sin(performance.now() / 600 + av.p.slot) * 0.012;
     av.rig.position.y = y;
   }
 
