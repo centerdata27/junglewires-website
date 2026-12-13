@@ -360,8 +360,15 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
           <div class="sw" role="group" aria-label="Finish"><button type="button" class="on" data-f="gold" data-k="Gold &amp; jungle" aria-label="Gold"></button><button type="button" data-f="steel" data-k="Steel &amp; midnight" aria-label="Steel"></button><button type="button" data-f="onyx" data-k="Onyx" aria-label="Onyx"></button><button type="button" data-f="rose" data-k="Rose gold &amp; ivory" aria-label="Rose gold"></button><span id="swName">Gold &amp; jungle</span></div></div>
       </article>
       <article class="lb lbB" data-r>
-        <canvas id="parts" aria-label="Particles that spell your brand and scatter at your touch"></canvas>
-        <div class="lbt"><span class="lbk">Interactive particles</span><h3>Your brand, <em>alive.</em></h3><p>Move through it. It scatters, then pulls itself back together.</p></div>
+        <canvas id="parts" aria-label="Particles spelling the text you type. They scatter at your touch."></canvas>
+        <div class="lbt"><span class="lbk">Interactive particles · try it</span><h3>Your brand, <em>alive.</em></h3>
+          <form class="pb" id="pbForm" autocomplete="off" onsubmit="return false">
+            <input id="pbText" type="text" maxlength="14" placeholder="Type your business name" aria-label="Type any word, up to 14 characters" spellcheck="false">
+            <div class="pbd" role="group" aria-label="Particle style">
+              <button type="button" class="on" data-d="gold">Gold dust</button><button type="button" data-d="neon">Neon</button><button type="button" data-d="confetti">Confetti</button><button type="button" data-d="pixel">Pixel</button>
+            </div>
+          </form>
+          <p class="pbn"><span id="pbCount">0</span>/14 · move through it to scatter it</p></div>
       </article>
       <article class="lb lbC" data-r>
         <canvas id="aurora" aria-label="Flowing light shader that follows your cursor"></canvas>
@@ -1140,20 +1147,36 @@ if(glOK){try{hero()}catch(e){console.warn(e)}try{product()}catch(e){console.warn
 <script>
 /* ============ PARTICLE BRAND (2D canvas) ============ */
 {
-const cv=document.getElementById('parts');if(cv){const x=cv.getContext('2d');let W=0,H=0,P=[],dpr=1;const mouse={x:-9999,y:-9999};const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;
+const cv=document.getElementById('parts');if(cv){const x=cv.getContext('2d');let W=0,H=0,P=[],dpr=1,vis=true;const mouse={x:-9999,y:-9999};const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const inp=document.getElementById('pbText'),cnt=document.getElementById('pbCount');let text='Your brand',design='gold',t0=0;
+ const D={
+  gold:{font:'italic 400 {s}px "Instrument Serif", Georgia, serif',step:3,cols:['236,210,150','230,204,146','143,227,184'],shape:'sq',size:2.1,glow:0,k:.035},
+  neon:{font:'700 {s}px "Inter Tight", Inter, Arial, sans-serif',step:5,cols:['255,79,216','64,224,255','170,120,255'],shape:'dot',size:2.1,glow:1,k:.03},
+  confetti:{font:'800 {s}px "Inter Tight", Inter, Arial, sans-serif',step:6,cols:['255,92,92','255,196,61','92,214,140','80,170,255','200,120,255','255,140,200'],shape:'rect',size:3.6,glow:0,k:.028},
+  pixel:{font:'700 {s}px "Courier New", ui-monospace, monospace',step:6,cols:['143,227,184','90,190,140'],shape:'px',size:5,glow:0,k:.06,snap:6}};
  new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting)).observe(cv);
  function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
-  let fs=Math.min(W/5.2,140);c.font=`italic ${fs}px "Instrument Serif", Georgia, serif`;c.fillText('Your brand',W/2,H*.38);
-  const d=c.getImageData(0,0,W,H).data;const step=W<500?3:4;const old=P;P=[];
-  for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step){if(d[(yy*W+xx)*4+3]>128){const q=old[P.length];P.push({hx:xx,hy:yy,x:q?q.x:Math.random()*W,y:q?q.y:Math.random()*H,vx:0,vy:0,g:Math.random()<.65})}}}
+  const d=D[design];const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+  let fs=Math.min(W/4.2,150);c.font=d.font.replace('{s}',fs);const tw=c.measureText(text).width;if(tw>W*.88){fs*=W*.88/tw;c.font=d.font.replace('{s}',fs)}
+  const cy=H*(W<500?.3:.33);c.fillText(text,W/2,cy);
+  const px=c.getImageData(0,0,W,H).data;let step=d.step;if(W<500)step=Math.max(3,step-1);const old=P;P=[];
+  for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step){if(px[(yy*W+xx)*4+3]>128){const q=old.length?old[(P.length*7)%old.length]:null;
+   P.push({hx:xx,hy:yy,x:q?q.x:W/2+(Math.random()-.5)*W,y:q?q.y:H+20+Math.random()*60,vx:(Math.random()-.5)*6,vy:-Math.random()*8,c:d.cols[(Math.random()*d.cols.length)|0],r:Math.random()*6.28,vr:(Math.random()-.5)*.3})}}}
  new ResizeObserver(build).observe(cv);if(document.fonts)document.fonts.ready.then(build);
+ let tm=0;inp.addEventListener('input',()=>{const v=inp.value.replace(/\s+/g,' ').slice(0,14);cnt.textContent=v.length;clearTimeout(tm);tm=setTimeout(()=>{text=v.trim()||'Your brand';build()},220)});
+ document.querySelectorAll('.pbd button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pbd button').forEach(o=>o.classList.remove('on'));b.classList.add('on');design=b.dataset.d;P.forEach(p=>{p.vx+=(Math.random()-.5)*20;p.vy+=(Math.random()-.5)*20});build()}));
  cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top});cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999});
  cv.addEventListener('pointerdown',()=>{P.forEach(p=>{p.vx+=(Math.random()-.5)*30;p.vy+=(Math.random()-.5)*30})});
- function tick(){requestAnimationFrame(tick);if(!vis||document.hidden)return;x.clearRect(0,0,W,H);const R=90;
-  for(const p of P){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;if(d2<R*R){const d=Math.sqrt(d2)||1,f=(1-d/R)*6;p.vx+=dx/d*f;p.vy+=dy/d*f}
-   p.vx+=(p.hx-p.x)*(reduce?.2:.035);p.vy+=(p.hy-p.y)*(reduce?.2:.035);p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
-   const sp=Math.min(1,Math.hypot(p.vx,p.vy)/6);x.fillStyle=p.g?`rgba(230,204,146,${.55+sp*.45})`:`rgba(143,227,184,${.45+sp*.55})`;x.fillRect(p.x,p.y,1.6+sp*1.2,1.6+sp*1.2)}}
+ function tick(now){requestAnimationFrame(tick);if(!vis||document.hidden)return;const d=D[design];x.clearRect(0,0,W,H);const R=90,k=reduce?Math.max(.12,d.k*3):d.k;
+  if(d.glow){x.globalCompositeOperation='lighter'}
+  for(const p of P){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;if(d2<R*R){const dd=Math.sqrt(d2)||1,f=(1-dd/R)*6;p.vx+=dx/dd*f;p.vy+=dy/dd*f}
+   p.vx+=(p.hx-p.x)*k;p.vy+=(p.hy-p.y)*k;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;const sp=Math.min(1,Math.hypot(p.vx,p.vy)/6);
+   if(d.shape==='sq'){x.fillStyle=`rgba(${p.c},${.55+sp*.45})`;const z=d.size+sp*1.2;x.fillRect(p.x,p.y,z,z)}
+   else if(d.shape==='dot'){const tw=.6+.4*Math.sin(now/300+p.hx*.05);x.fillStyle=`rgba(${p.c},${.16*tw})`;x.beginPath();x.arc(p.x,p.y,d.size*1.7,0,6.283);x.fill();x.fillStyle=`rgba(${p.c},${.9*tw})`;x.beginPath();x.arc(p.x,p.y,d.size*.8,0,6.283);x.fill()}
+   else if(d.shape==='rect'){p.r+=p.vr*(reduce?.2:1)+sp*.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=`rgb(${p.c})`;x.fillRect(-d.size/2,-d.size*.3,d.size,d.size*.6);x.restore()}
+   else{const sx=Math.round(p.x/d.snap)*d.snap,sy=Math.round(p.y/d.snap)*d.snap;x.fillStyle=`rgba(${p.c},${.75+sp*.25})`;x.fillRect(sx,sy,d.size,d.size)}}
+  x.globalCompositeOperation='source-over';
+  if(design==='pixel'){x.fillStyle='rgba(0,0,0,.18)';for(let yy=0;yy<H;yy+=3)x.fillRect(0,yy,W,1)}}
  requestAnimationFrame(tick)}
 }
 </script>
@@ -1401,5 +1424,20 @@ if(glOK){for(const f of[core,shield,foot]){try{f()}catch(e){console.warn(e)}}}
 .rc span{font-size:12.5px}
 .lbD{min-height:560px}
 @media(max-width:720px){.ring{width:160px;height:236px}.rc{transform:rotateY(calc(var(--i)*45deg)) translateZ(235px);padding:0 0 12px}.rc .art{height:112px;margin-bottom:8px}.rc h4{font-size:15px}.rc small{font-size:9px}.rc span{font-size:11px}.rc small,.rc h4,.rc span{padding:0 12px}}
+</style>
+
+<style id="brandplay">
+.lbB{min-height:420px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;max-width:460px}
+.pb input{width:100%;min-height:46px;border-radius:999px;background:rgba(243,240,232,.06);border:1px solid var(--line2);color:var(--ink);padding:0 18px;font-size:16px}
+.pb input::placeholder{color:var(--dim)}
+.pb input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,192,138,.15);outline:none}
+.pbd{display:flex;flex-wrap:wrap;gap:6px}
+.pbd button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(243,240,232,.16);background:rgba(243,240,232,.04);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.pbd button:hover{background:rgba(243,240,232,.1)}
+.pbd button.on{background:var(--ink);color:#07110C;border-color:var(--ink)}
+.pbn{margin:10px 0 0!important;font-size:12px!important;color:var(--dim)!important}
+.lbB .lbt{background:linear-gradient(0deg,rgba(4,10,7,.96),rgba(4,10,7,.75) 70%,transparent)}
+@media(max-width:720px){.lbB{min-height:470px}}
 </style>
 </body></html>
