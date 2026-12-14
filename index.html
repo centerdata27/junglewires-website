@@ -443,7 +443,9 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
       <article class="lb lbF" data-r>
         <canvas id="pit3d" aria-label="3D ball pit. Click to drop balls and move your cursor to push them."></canvas>
         <div class="lb-tools"><button type="button" class="tb" id="bpDrop">Drop 10</button><button type="button" class="tb" id="bpShake">Shake</button><button type="button" class="tb" id="bpGrav">Gravity: on</button><button type="button" class="tb" id="bpClear">Clear</button><span class="cnt"><b id="bpN">0</b> balls</span></div>
-        <div class="lbt"><span class="lbk">Real-time physics</span><h3>The ball <em>pit.</em></h3><p>Click to drop balls. Push them around. Turn gravity off.</p></div>
+        <div class="lbt w3d"><span class="lbk">3D web development</span><h3>Put your business <em>in 3D.</em></h3><p>This ball pit is real physics running in your browser. We build the same thing for your brand: 3D product viewers, virtual showrooms, interactive menus and scroll-stopping homepages that still load fast on any phone.</p>
+          <ul class="w3d-tags" aria-label="3D services"><li>3D product viewers</li><li>Virtual showrooms</li><li>Interactive landing pages</li><li>Three.js &amp; WebGL</li></ul>
+          <div class="w3d-cta"><a class="btn w" href="#contact" id="w3dCta">Get a 3D website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="w3d-note">Free consultation · Se habla español</span></div></div>
       </article>
       <article class="lb lbG" data-r>
         <canvas id="beat" aria-hidden="true"></canvas>
@@ -1984,7 +1986,7 @@ const cv=document.getElementById('opSpark');if(cv){const x=cv.getContext('2d');c
 .lbC{min-height:400px!important}
 .lbD{min-height:600px!important}
 .lbE{grid-row:span 2;min-height:940px;background:radial-gradient(ellipse at 50% 40%,rgba(143,227,184,.06),transparent 60%),#040806}
-.lbF{min-height:440px;background:radial-gradient(ellipse at 50% 80%,rgba(216,192,138,.08),transparent 60%),#050A07}
+.lbF{min-height:600px;background:radial-gradient(ellipse at 50% 80%,rgba(216,192,138,.08),transparent 60%),#050A07}
 .lbG{min-height:480px;background:#050A07}
 #paint3d{cursor:crosshair;touch-action:none}
 #pit3d{cursor:pointer;touch-action:pan-y}
@@ -2412,4 +2414,14 @@ load('cafe',false);
 try{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();load('cafe',true)}},{threshold:.35});io.observe(pad)}catch(_){}
 })();
 </script>
+<style id="w3d">
+.lbF .lbt.w3d{padding-top:70px}
+.lbF .lbt.w3d p{max-width:520px}
+.w3d-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+.w3d-tags li{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid rgba(216,192,138,.35);color:var(--ink);background:rgba(4,10,7,.55);backdrop-filter:blur(6px)}
+.w3d-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
+.w3d-note{font-size:12.5px;color:var(--dim)}
+@media(max-width:720px){.lbF{min-height:640px!important}}
+</style>
+<script>(()=>{const a=document.getElementById('w3dCta');if(!a)return;a.addEventListener('click',()=>{const s=document.getElementById('f-need');if(s){s.value='A website';s.dispatchEvent(new Event('change',{bubbles:true}))}const m=document.querySelector('#contact textarea');if(m&&!m.value)m.value="I'm interested in a 3D website: ";})})();</script>
 </body></html>
