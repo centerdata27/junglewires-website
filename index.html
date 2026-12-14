@@ -305,14 +305,14 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
     <h2 style="max-width:820px" data-r>Everything a new business needs to <em>run on tech.</em></h2>
     <p class="intro" data-r>Start with one service, or have it all set up together so your computers, website, apps and AI work as one system.</p>
     <div class="bento">
-      <article class="tile t3" data-r>
+      <article class="tile t3 ittile" data-r>
         <h3>IT setup &amp; support</h3>
         <p>Computers, Wi-Fi, business email and security set up right from day one, with someone to call when something breaks.</p>
         <div class="tags"><span>Microsoft 365</span><span>Google Workspace</span><span>Wi-Fi</span><span>Backups</span></div>
-        <div class="ui dev" aria-hidden="true">
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6ACB8" stroke-width="1.8"><path d="M4 5h16v10H4zM2 19h20"/></svg><span>Front desk laptop</span><em>Protected</em></div>
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6ACB8" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><span>Office Wi-Fi</span><em>Online</em></div>
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6ACB8" stroke-width="1.8"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Business email · 2-step login</span><em class="w">1 user to set up</em></div>
+        <div class="ui it3" id="it3">
+          <canvas id="it3d" aria-label="3D office network: router, laptops, register, printer, phone and backup drive. Drag to rotate."></canvas>
+          <div class="it3-labels" id="itLabels" aria-hidden="true"></div>
+          <div class="it3-bar"><button type="button" class="tb on" id="itScan">Run health check</button><button type="button" class="tb" id="itFix" disabled>Fix issues</button><span id="itStat" role="status">6 devices · Wi-Fi strong</span></div>
         </div>
       </article>
       <article class="tile t3" data-r>
@@ -407,16 +407,15 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
         <div class="b3-toast" id="b3Toast" role="status"></div>
         <div class="lbt"><span class="lbk">Live backend · 3D</span><h3>Your system, <em>alive.</em></h3><p>Real traffic flowing through a load balancer, servers, cache, database, queue and AI. Spike it. Crash a server. Watch it scale and heal itself.</p></div>
       </article>
-      <article class="lb lbB" data-r>
-        <canvas id="parts" aria-label="Particles spelling the text you type. They scatter at your touch."></canvas>
-        <div class="lbt"><span class="lbk">Interactive particles · try it</span><h3>Your brand, <em>alive.</em></h3>
-          <form class="pb" id="pbForm" autocomplete="off" onsubmit="return false">
-            <input id="pbText" type="text" maxlength="20" placeholder="Type your business name" aria-label="Type any word, up to 20 characters" spellcheck="false">
-            <div class="pbd" role="group" aria-label="Particle style">
-              <button type="button" class="on" data-d="gold">Gold dust</button><button type="button" data-d="neon">Neon</button><button type="button" data-d="confetti">Confetti</button><button type="button" data-d="pixel">Pixel</button>
-            </div>
-          </form>
-          <p class="pbn"><span id="pbCount">0</span>/20 · move through it to scatter it</p></div>
+      <article class="lb lbB sqlb" data-r>
+        <div class="sq">
+          <div class="sq-head"><span class="lbk">Ask your database · try it</span><h3>Plain English in. <em>Real SQL out.</em></h3><p>Ask about a sample café's sales: 12,000+ orders. AI writes the query, the database runs it.</p></div>
+          <form class="sq-ask" id="sqForm" autocomplete="off"><input id="sqIn" type="text" maxlength="80" placeholder="e.g. What sold best this week?" aria-label="Ask a question about the café's data" spellcheck="false"><button type="submit" class="btn w">Run</button></form>
+          <div class="sq-chips" id="sqChips"><button type="button">What sold best this week?</button><button type="button">Revenue by day</button><button type="button">Busiest hours</button><button type="button">¿Cuántos clientes regresan?</button><button type="button">What sells the least?</button></div>
+          <pre class="sq-sql" id="sqSql" aria-label="Generated SQL"><span class="c">-- Your SQL will appear here</span></pre>
+          <div class="sq-plan" id="sqPlan" aria-hidden="true"></div>
+          <div class="sq-res"><canvas id="sqChart" aria-label="Query results chart"></canvas><div class="sq-meta" id="sqMeta">Ready · Postgres 16 · sample data</div></div>
+        </div>
       </article>
       <article class="lb lbC" data-r>
         <canvas id="aurora" aria-label="Flowing light shader that follows your cursor"></canvas>
@@ -690,7 +689,7 @@ const fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').mat
 const scene=document.getElementById('scene');
 if(!reduce&&fine){hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scene.style.transform=`rotateY(${(-14+x*22).toFixed(1)}deg) rotateX(${(7-y*14).toFixed(1)}deg)`});
  hero.addEventListener('mouseleave',()=>{scene.style.transform=''});}
-document.querySelectorAll('.tile:not(.betile),.wk .shot,.st,.use,.facts div,.pg div').forEach(el=>{el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
+document.querySelectorAll('.tile:not(.betile):not(.ittile),.wk .shot,.st,.use,.facts div,.pg div').forEach(el=>{el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
  if(reduce||!fine)return;const m=el.matches('.wk .shot')?3:el.matches('.tile')?3:5;
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.transform=`perspective(1000px) rotateX(${((.5-y)*m).toFixed(2)}deg) rotateY(${((x-.5)*m).toFixed(2)}deg)`;el.style.setProperty('--gx',(x*100)+'%');el.style.setProperty('--gy',(y*100)+'%')});
  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
@@ -1210,6 +1209,72 @@ function product(){
    latEl.textContent=Math.round(34+avg*6+(upN<tot?18:0)+Math.random()*6)+' ms';srvEl.textContent=upN+'/'+tot;srvEl.style.color=upN<tot?'#FF8A80':'';hitEl.textContent=(total?Math.round(hits/total*100):0)+'%'}}
  requestAnimationFrame(frame)}
 
+/* ============ IT SUPPORT: 3D OFFICE NETWORK ============ */
+function itnet(){
+ const canvas=document.getElementById('it3d');if(!canvas)return;
+ const r=makeRenderer(canvas);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+ const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(36,1,.1,100);const G=new THREE.Group();scene.add(G);
+ scene.add(new THREE.HemisphereLight(0x8FE3B8,0x050A07,.8));const kl=new THREE.DirectionalLight(0xfff0d0,1.6);kl.position.set(3,6,4);scene.add(kl);
+ const dark=new THREE.MeshPhysicalMaterial({color:0x1C2622,metalness:.6,roughness:.35,clearcoat:.7});
+ const scr=c=>new THREE.MeshBasicMaterial({color:c});
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(3.4,64),new THREE.MeshStandardMaterial({color:0x08110C,roughness:.9}));floor.rotation.x=-Math.PI/2;G.add(floor);
+ const fr=new THREE.Mesh(new THREE.RingGeometry(3.38,3.42,96),new THREE.MeshBasicMaterial({color:0xD8C08A,transparent:true,opacity:.45}));fr.rotation.x=-Math.PI/2;fr.position.y=.005;G.add(fr);
+ // router
+ const router=new THREE.Group();const rb=new THREE.Mesh(new THREE.BoxGeometry(.9,.18,.55),dark);rb.position.y=.12;router.add(rb);
+ for(const sx of[-.32,.32]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.5,8),dark);a.position.set(sx,.42,-.18);a.rotation.z=sx*.5;router.add(a)}
+ const rl=[];for(let k=0;k<4;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(.06,.03,.02),scr(0x8FE3B8));l.position.set(-.27+k*.18,.14,.28);router.add(l);rl.push(l)}G.add(router);
+ const rings=[];for(let k=0;k<3;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(1,.012,8,96),new THREE.MeshBasicMaterial({color:0x8FE3B8,transparent:true,opacity:0}));t.rotation.x=Math.PI/2;t.position.y=.25;t.userData.p=k/3;G.add(t);rings.push(t)}
+ // devices
+ function laptop(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.62,.04,.42),dark);b.position.y=.02;const s=new THREE.Mesh(new THREE.BoxGeometry(.62,.4,.025),dark);s.position.set(0,.22,-.2);s.rotation.x=-.18;const sc=new THREE.Mesh(new THREE.PlaneGeometry(.56,.34),scr(0x2A6B55));sc.position.set(0,.22,-.185);sc.rotation.x=-.18;g.add(b,s,sc);g.userData.screen=sc;return g}
+ function pos(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.34,.08,.3),dark);b.position.y=.04;const st=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.18,8),dark);st.position.set(0,.17,-.04);const s=new THREE.Mesh(new THREE.BoxGeometry(.36,.26,.03),dark);s.position.set(0,.34,-.04);s.rotation.x=-.35;const sc=new THREE.Mesh(new THREE.PlaneGeometry(.31,.21),scr(0x2A6B55));sc.position.set(0,.34,-.023);sc.rotation.x=-.35;g.add(b,st,s,sc);g.userData.screen=sc;return g}
+ function printer(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.26,.4),new THREE.MeshPhysicalMaterial({color:0xE8E4DA,metalness:.1,roughness:.5}));b.position.y=.13;const p=new THREE.Mesh(new THREE.BoxGeometry(.32,.01,.24),scr(0xFFFFFF));p.position.set(0,.27,-.04);p.rotation.x=-.3;const sc=new THREE.Mesh(new THREE.PlaneGeometry(.12,.05),scr(0x2A6B55));sc.position.set(.14,.2,.201);g.add(b,p,sc);g.userData.screen=sc;return g}
+ function phone(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.2,.4,.025),dark);b.position.y=.24;b.rotation.x=-.25;const sc=new THREE.Mesh(new THREE.PlaneGeometry(.17,.35),scr(0x2A6B55));sc.position.set(0,.24,.016);sc.rotation.x=-.25;const st=new THREE.Mesh(new THREE.BoxGeometry(.24,.03,.18),dark);st.position.y=.02;g.add(b,sc,st);g.userData.screen=sc;return g}
+ function nas(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.3,.42,.38),dark);b.position.y=.21;g.add(b);const leds=[];for(let k=0;k<4;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(.18,.03,.01),scr(0x8FE3B8));l.position.set(0,.34-k*.08,.195);g.add(l);leds.push(l)}g.userData.screen=leds[0];g.userData.leds=leds;return g}
+ const D=[['Front desk laptop',laptop],['Office laptop',laptop],['Register',pos],['Printer',printer],['Desk phone',phone],['Backup drive',nas]];
+ const labels=document.getElementById('itLabels');const dev=[];
+ D.forEach((d,i)=>{const a=i/D.length*Math.PI*2+.3,R=2.35;const g=d[1]();g.position.set(Math.cos(a)*R,0,Math.sin(a)*R);g.lookAt(0,0,0);g.rotateY(Math.PI);G.add(g);
+  const el=document.createElement('span');el.innerHTML=`${d[0]}<em>Protected</em>`;labels.appendChild(el);
+  const pts=[new THREE.Vector3(0,.15,0),new THREE.Vector3(g.position.x*.5,.5,g.position.z*.5),new THREE.Vector3(g.position.x,.15,g.position.z)];const cv=new THREE.QuadraticBezierCurve3(...pts);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv.getPoints(30)),new THREE.LineBasicMaterial({color:0x8FE3B8,transparent:true,opacity:.25}));G.add(line);
+  dev.push({name:d[0],g,el,cv,line,state:'ok',t:Math.random()})});
+ // dome
+ const dome=new THREE.Mesh(new THREE.SphereGeometry(3.3,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x8FE3B8,wireframe:true,transparent:true,opacity:.05}));G.add(dome);
+ // packets
+ const dot=(()=>{const d=document.createElement('canvas');d.width=d.height=64;const g=d.getContext('2d');const rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'#fff');rg.addColorStop(.35,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(d)})();
+ const PN=dev.length*2,pp=new Float32Array(PN*3),pc=new Float32Array(PN*3);const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+ G.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.22,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+ // scan sweep
+ const sweep=new THREE.Mesh(new THREE.RingGeometry(0,3.3,64,1,0,.5),new THREE.MeshBasicMaterial({color:0xD8C08A,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));sweep.rotation.x=-Math.PI/2;sweep.position.y=.02;G.add(sweep);
+ const COL={ok:0x2FD27A,scan:0xD8C08A,warn:0xF2C46B,bad:0xFF5A4E,fix:0x7AB8FF,idle:0x2A6B55};
+ function setState(d,st,txt){d.state=st;const em=d.el.querySelector('em');em.textContent=txt;d.el.dataset.s=st;const c=st==='ok'?0x2A9C6E:COL[st];const s=d.g.userData.screen;s.material.color.setHex(c);(d.g.userData.leds||[]).forEach(l=>l.material.color.setHex(c));d.line.material.color.setHex(st==='ok'?0x8FE3B8:COL[st]);d.line.material.opacity=st==='ok'?.25:.6}
+ const stat=document.getElementById('itStat'),scanB=document.getElementById('itScan'),fixB=document.getElementById('itFix');
+ const ISSUES=[['Printer','bad','Offline','Back online'],['Office laptop','warn','3 updates','Updated'],['Backup drive','warn','Backup 3 days old','Backed up'],['Register','warn','Weak Wi-Fi','Signal fixed'],['Desk phone','bad','No dial tone','Reconnected'],['Front desk laptop','warn','Antivirus off','Protected']];
+ let scanning=false,sweepA=0,sweepOn=0,issues=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ async function scan(){if(scanning)return;scanning=true;scanB.disabled=true;fixB.disabled=true;dev.forEach(d=>setState(d,'idle','Waiting'));stat.textContent='Scanning network…';sweepOn=1;
+  const pickN=1+(Math.random()<.6?1:0);const pool=[...ISSUES].sort(()=>Math.random()-.5).slice(0,pickN+0);issues=pool;
+  for(const d of dev){setState(d,'scan','Checking…');await wait(reduce?120:480);const is=issues.find(q=>q[0]===d.name);if(is)setState(d,is[1],is[2]);else setState(d,'ok','Protected')}
+  sweepOn=0;const n=issues.length;stat.textContent=n?`Found ${n} issue${n>1?'s':''} · ${dev.length-n} devices healthy`:'All devices healthy ✓';fixB.disabled=!n;fixB.classList.toggle('on',!!n);scanB.classList.remove('on');scanB.disabled=false;scanB.textContent='Run again';scanning=false}
+ async function fix(){if(!issues.length||scanning)return;scanning=true;fixB.disabled=true;scanB.disabled=true;
+  for(const is of issues){const d=dev.find(q=>q.name===is[0]);d.fixing=true;setState(d,'fix','Fixing…');stat.textContent=`Fixing ${d.name.toLowerCase()}…`;await wait(reduce?200:1100);d.fixing=false;setState(d,'ok',is[3]);await wait(250)}
+  issues=[];stat.textContent='All 6 devices healthy ✓ · Wi-Fi strong';fixB.classList.remove('on');scanB.disabled=false;scanning=false}
+ scanB.addEventListener('click',scan);fixB.addEventListener('click',fix);
+ let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;setTimeout(scan,700)}},{threshold:.5}).observe(canvas);
+ // drag
+ let rot=.4,vr=0,down=false,lx=0;canvas.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(down){vr+=(e.clientX-lx)*.005;lx=e.clientX}});const up=()=>down=false;canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+ const v=new THREE.Vector3(),col=new THREE.Color();let last=performance.now();
+ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(visible.get(canvas)===false||document.hidden)return;fit(r,cam,canvas);
+  vr*=.92;rot+=vr+(down||reduce?0:dt*.12);G.rotation.y=rot;
+  rings.forEach(t=>{t.userData.p=(t.userData.p+dt*(reduce?.15:.35))%1;const s=.3+t.userData.p*2.9;t.scale.setScalar(s);t.material.opacity=(1-t.userData.p)*.45});
+  rl.forEach((l,k)=>l.material.color.setHex(Math.sin(now/120+k*1.7)>0?0x8FE3B8:0x1D3A2C));
+  if(sweepOn){sweepA+=dt*3;sweep.rotation.z=-sweepA}sweep.material.opacity+=((sweepOn?.22:0)-sweep.material.opacity)*.1;
+  let n=0;dev.forEach(d=>{const sp=d.state==='bad'?0:d.fixing?1.4:.45;d.t=(d.t+dt*sp)%1;for(let k=0;k<2;k++){const tt=(d.t+k*.5)%1;d.cv.getPoint(d.fixing?1-tt:tt,v);pp.set([v.x,v.y,v.z],n*3);col.setHex(d.fixing?COL.fix:d.state==='bad'?0x000000:d.state==='warn'?COL.warn:0x8FE3B8);pc.set([col.r,col.g,col.b],n*3);n++}});
+  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+  (dev.find(d=>d.name==='Backup drive').g.userData.leds||[]).forEach((l,k)=>{if(dev[5].state==='ok')l.material.color.setHex(Math.sin(now/200+k)>.3?0x8FE3B8:0x1D3A2C)});
+  const asp=canvas.clientWidth/Math.max(1,canvas.clientHeight);const z=asp>=1.6?6.8:6.8+(1.6-asp)*4.4;cam.position.set(0,z*.5,z);cam.lookAt(0,asp<1.2?.75:.15,0);r.render(scene,cam);
+  const cw=canvas.clientWidth,ch=canvas.clientHeight;dev.forEach(d=>{d.g.getWorldPosition(v);v.y+=.75;v.project(cam);d.el.style.transform=`translate(${(v.x*.5+.5)*cw}px,${(-v.y*.5+.5)*ch}px) translate(-50%,-100%)`;d.el.style.zIndex=Math.round((1-v.z)*1000)})}
+ requestAnimationFrame(frame)}
+
 /* ============ SCROLL FLYTHROUGH: WIRE CITY ============ */
 function city(){
  const canvas=document.getElementById('city'),sec=document.getElementById('flight');if(!canvas)return;
@@ -1286,7 +1351,7 @@ function aurora(){
   u.uT.value=reduce?now/2500:now/1000;u.uM.value.lerp(tgt,.06);r.render(scene,cam)}
  requestAnimationFrame(frame)}
 
-if(glOK){try{hero()}catch(e){console.warn(e)}try{product()}catch(e){console.warn(e)}try{aurora()}catch(e){console.warn(e)}try{city()}catch(e){console.warn(e)}}
+if(glOK){try{hero()}catch(e){console.warn(e)}try{product()}catch(e){console.warn(e)}try{itnet()}catch(e){console.warn(e)}try{aurora()}catch(e){console.warn(e)}try{city()}catch(e){console.warn(e)}}
 </script>
 <script>
 /* ============ PARTICLE BRAND (2D canvas) ============ */
@@ -1971,5 +2036,117 @@ const cv=document.getElementById('beat');if(cv){const x=cv.getContext('2d');let 
 .b3-toast{position:absolute;left:50%;top:128px;z-index:3;transform:translate(-50%,-6px);opacity:0;transition:all .3s;background:var(--ink);color:#07110C;font:600 12.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .b3-toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:720px){.b3-tools .tb{min-height:30px;padding:4px 10px;font-size:11.5px}.b3-tools{gap:6px}.b3-hud{gap:5px;top:58px;left:14px;right:14px}.b3-hud div{padding:6px 7px}.b3-hud small{font-size:8.5px;letter-spacing:.04em}.b3-hud b{font-size:14px}.b3-toast{top:116px;font-size:11px}.b3-labels span{font-size:9.5px;padding:1px 5px}.lab .lbA{min-height:680px!important}}
+</style>
+
+<style id="sqlb">
+.sqlb{min-height:660px!important;background:radial-gradient(ellipse at 80% 0%,rgba(122,184,255,.08),transparent 55%),#050A07!important}
+.sq{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding:24px;height:100%}
+.sq-head h3{font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-.03em;margin:4px 0 0}
+.sq-head h3 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+.sq-head p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.sq-ask{display:flex!important;gap:8px}
+.sq-ask input{flex:1;min-width:0;min-height:46px;border-radius:999px;background:rgba(243,240,232,.06);border:1px solid var(--line2);color:var(--ink);padding:0 18px;font-size:15px}
+.sq-ask input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,192,138,.15)}
+.sq-ask .btn{min-height:46px;padding:0 20px}
+.sq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sq-chips button{min-height:30px;padding:4px 11px;border-radius:999px;border:1px dashed rgba(243,240,232,.22);background:none;color:var(--mut);font:12px Inter,sans-serif;cursor:pointer}
+.sq-chips button:hover{color:var(--ink);border-color:rgba(243,240,232,.45)}
+.sq-sql{margin:0;min-height:112px;padding:12px 14px;border-radius:14px;background:#030705;border:1px solid var(--line);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#C9D6CE;white-space:pre-wrap;overflow:hidden}
+.sq-sql .kw{color:#C58BFF}.sq-sql .fn{color:#7AB8FF}.sq-sql .s{color:#E6CC92}.sq-sql .n{color:#8FE3B8}.sq-sql .c{color:#5F7468}
+.sq-sql .cur{display:inline-block;width:7px;height:14px;background:var(--gold);vertical-align:-2px;animation:blink .8s steps(1) infinite}
+.sq-plan{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:34px}
+.sq-plan .pn{display:flex;flex-direction:column;padding:5px 9px;border-radius:10px;border:1px solid var(--line2);background:#0A140F;font:11px ui-monospace,Menlo,monospace;color:var(--dim);transition:all .3s}
+.sq-plan .pn b{font:600 11.5px Inter,sans-serif;color:var(--mut)}
+.sq-plan .pn.act{border-color:var(--gold);color:var(--ink);box-shadow:0 0 18px -6px rgba(216,192,138,.8)}
+.sq-plan .pn.act b,.sq-plan .pn.ok b{color:var(--ink)}
+.sq-plan .pn.ok{border-color:rgba(47,210,122,.45);color:#7CF0AE}
+.sq-plan .ar{color:var(--dim);font-size:12px}
+.sq-res{flex:1;display:flex;flex-direction:column;gap:6px;min-height:170px}
+#sqChart{position:relative!important;inset:auto!important;height:auto!important;flex:1;width:100%;min-height:150px;display:block;border-radius:14px;background:rgba(243,240,232,.02);border:1px solid var(--line)}
+.sq-meta{font:12px ui-monospace,Menlo,monospace;color:var(--dim)}
+.sq-meta b{color:#7CF0AE;font-weight:600}
+@media(max-width:720px){.sq{padding:18px}.sq-sql{font-size:11px;min-height:120px}.sqlb{min-height:720px!important}}
+</style>
+
+<script>
+/* ===== ASK YOUR DATABASE (real queries on generated sample data) ===== */
+{
+const $=id=>document.getElementById(id);if($('sqChart')){
+ // --- deterministic sample data ---
+ let seed=42;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const ITEMS=[['Oat latte',6],['Cold brew',5],['Croissant',4],['Beef empanada',3.5],['Matcha latte',6.5],['Bagel & cream cheese',4.5],['Pan de bono',3],['Café con leche',4],['Avocado toast',9],['Chai',5]];
+ const W=[18,14,15,11,8,9,6,12,7,6];const tot=W.reduce((a,b)=>a+b,0);
+ const HOURW=[0,0,0,0,0,0,2,9,14,12,8,6,9,10,6,5,6,7,5,3,1,0,0,0];const hTot=HOURW.reduce((a,b)=>a+b,0);
+ const pick=(ws,t)=>{let r=rnd()*t;for(let i=0;i<ws.length;i++){if((r-=ws[i])<0)return i}return ws.length-1};
+ const now=new Date();now.setHours(23,59,0,0);const DAY=864e5;const orders=[];
+ for(let d=27;d>=0;d--){const date=new Date(now-d*DAY);const dow=date.getDay();const n=Math.round((dow===0||dow===6?520:400)*(0.9+rnd()*.2));
+  for(let k=0;k<n;k++){const h=pick(HOURW,hTot);const t=new Date(date);t.setHours(h,Math.floor(rnd()*60));orders.push({t,item:pick(W,tot),qty:rnd()<.85?1:2,cust:Math.floor(rnd()*rnd()*3200)})}}
+ const weekAgo=new Date(now-7*DAY);
+ const fmt=n=>n.toLocaleString('en-US');
+ // --- query library ---
+ const Q={
+  top:{title:'Top sellers · last 7 days',sql:`SELECT i.name, SUM(o.qty) AS sold\nFROM orders o\nJOIN items i ON i.id = o.item_id\nWHERE o.created_at >= now() - interval '7 days'\nGROUP BY i.name\nORDER BY sold DESC\nLIMIT 5;`,
+   run(){const m=new Array(ITEMS.length).fill(0);let f=0;orders.forEach(o=>{if(o.t>=weekAgo){m[o.item]+=o.qty;f++}});return {rows:m.map((v,i)=>[ITEMS[i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,5),filt:f,unit:'sold'}},plan:['Index scan orders','Filter 7 days','Hash join items','Group by name','Sort desc','Limit 5']},
+  bottom:{title:'Slowest sellers · last 7 days',sql:`SELECT i.name, SUM(o.qty) AS sold\nFROM orders o\nJOIN items i ON i.id = o.item_id\nWHERE o.created_at >= now() - interval '7 days'\nGROUP BY i.name\nORDER BY sold ASC\nLIMIT 5;`,
+   run(){const r=Q.top.run.call(null);const m=new Array(ITEMS.length).fill(0);let f=0;orders.forEach(o=>{if(o.t>=weekAgo){m[o.item]+=o.qty;f++}});return {rows:m.map((v,i)=>[ITEMS[i][0],v]).sort((a,b)=>a[1]-b[1]).slice(0,5),filt:f,unit:'sold'}},plan:['Index scan orders','Filter 7 days','Hash join items','Group by name','Sort asc','Limit 5']},
+  revenue:{title:'Revenue by day · last 7 days',sql:`SELECT date_trunc('day', o.created_at) AS day,\n       SUM(o.qty * i.price) AS revenue\nFROM orders o\nJOIN items i ON i.id = o.item_id\nWHERE o.created_at >= now() - interval '7 days'\nGROUP BY day\nORDER BY day;`,
+   run(){const m={};let f=0;orders.forEach(o=>{if(o.t>=weekAgo){const k=o.t.toDateString();m[k]=(m[k]||0)+o.qty*ITEMS[o.item][1];f++}});return {rows:Object.entries(m).map(([k,v])=>[new Date(k).toLocaleDateString('en-US',{weekday:'short'}),Math.round(v)]),filt:f,unit:'$',money:true}},plan:['Index scan orders','Filter 7 days','Hash join items','Group by day','Sort by day']},
+  hours:{title:'Orders by hour · last 28 days',sql:`SELECT extract(hour FROM created_at) AS hour,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY hour\nORDER BY hour;`,
+   run(){const m=new Array(24).fill(0);orders.forEach(o=>m[o.t.getHours()]++);const rows=[];for(let h=6;h<=21;h++)rows.push([(h%12||12)+(h<12?'a':'p'),m[h]]);return {rows,filt:orders.length,unit:'orders'}},plan:['Seq scan orders','Group by hour','Sort by hour']},
+  ret:{title:'New vs returning customers · last 28 days',sql:`WITH visits AS (\n  SELECT customer_id, COUNT(*) AS n\n  FROM orders GROUP BY customer_id\n)\nSELECT CASE WHEN n > 1 THEN 'Returning'\n            ELSE 'New' END AS type,\n       COUNT(*) AS customers\nFROM visits GROUP BY type;`,
+   run(){const m={};orders.forEach(o=>m[o.cust]=(m[o.cust]||0)+1);let r=0,n=0;Object.values(m).forEach(v=>v>1?r++:n++);return {rows:[['Returning',r],['New',n]],filt:Object.keys(m).length,unit:'customers'}},plan:['Seq scan orders','CTE group by customer','Classify','Group by type']}};
+ function match(q){const t=q.toLowerCase();
+  if(/(least|worst|slow|bottom|menos)/.test(t))return 'bottom';
+  if(/(revenue|money|sales by|per day|by day|daily|ingreso|dinero|por día|por dia|ganancia)/.test(t))return 'revenue';
+  if(/(hour|busy|busiest|rush|time of day|when|hora|ocupad)/.test(t))return 'hours';
+  if(/(return|repeat|loyal|regular|come back|new customer|regres|vuelven|clientes)/.test(t))return 'ret';
+  if(/(top|best|popular|sell|sold|most|vend|popular)/.test(t))return 'top';return null}
+ // --- SQL highlight + typewriter ---
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const hl=s=>esc(s).replace(/('[^'\n]*')|\b(SELECT|FROM|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|AS|DESC|ASC|WITH|CASE|WHEN|THEN|ELSE|END|AND|interval)\b|\b(SUM|COUNT|date_trunc|extract|now)\b(?=\()|\b(\d+)\b/g,(m,st,kw,fn,n)=>st?`<span class="s">${st}</span>`:kw?`<span class="kw">${kw}</span>`:fn?`<span class="fn">${fn}</span>`:`<span class="n">${n}</span>`);
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // --- chart ---
+ const cv=$('sqChart'),x=cv.getContext('2d');let cur=null,anim=1;
+ function draw(){const d=Math.min(2,devicePixelRatio||1),Wd=cv.clientWidth,H=cv.clientHeight;if(!Wd)return;cv.width=Wd*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,Wd,H);
+  if(!cur){x.fillStyle='rgba(243,240,232,.35)';x.font='italic 22px "Instrument Serif", Georgia, serif';x.textAlign='center';x.fillText('Ask a question to see results',Wd/2,H/2);return}
+  const rows=cur.rows,n=rows.length,max=Math.max(...rows.map(r=>r[1]))||1,horiz=n<=5&&!cur.money;const e=1-Math.pow(1-anim,3);x.font='12px Inter, sans-serif';
+  if(horiz){const lw=Math.min(150,Wd*.38),bh=Math.min(26,(H-20)/n-8);rows.forEach((r,i)=>{const y=12+i*((H-24)/n)+((H-24)/n-bh)/2;const w=(Wd-lw-70)*(r[1]/max)*e;
+    x.fillStyle='rgba(243,240,232,.75)';x.textAlign='right';x.textBaseline='middle';x.fillText(r[0].length>20?r[0].slice(0,19)+'…':r[0],lw-8,y+bh/2);
+    const g=x.createLinearGradient(lw,0,lw+w,0);g.addColorStop(0,'#2FA36B');g.addColorStop(1,'#D8C08A');x.fillStyle=g;x.beginPath();x.roundRect(lw,y,Math.max(2,w),bh,6);x.fill();
+    x.fillStyle='#F3F0E8';x.textAlign='left';x.fillText(fmt(Math.round(r[1]*e)),lw+w+6,y+bh/2)})}
+  else{const pb=24,pt=18,bw=(Wd-20)/n;rows.forEach((r,i)=>{const h=(H-pb-pt)*(r[1]/max)*e,xx=10+i*bw+bw*.15,w=bw*.7,y=H-pb-h;const g=x.createLinearGradient(0,y,0,H-pb);g.addColorStop(0,'#D8C08A');g.addColorStop(1,'#2FA36B');x.fillStyle=g;x.beginPath();x.roundRect(xx,y,w,Math.max(2,h),5);x.fill();
+    x.fillStyle='rgba(243,240,232,.6)';x.textAlign='center';x.textBaseline='alphabetic';x.font='10.5px Inter, sans-serif';x.fillText(r[0],xx+w/2,H-8);if(n<=8){x.fillStyle='#F3F0E8';x.fillText((cur.money?'$':'')+fmt(Math.round(r[1]*e)),xx+w/2,y-5)}})}}
+ new ResizeObserver(draw).observe(cv);
+ let busy=false;
+ async function run(q){if(busy)return;busy=true;q=(q||'').trim()||'What sold best this week?';$('sqIn').value=q;let key=match(q),note='';if(!key){key='top';note=' · closest match: top sellers'}const QQ=Q[key];
+  const sql=$('sqSql');sql.innerHTML='<span class="c">-- AI is writing your query…</span><span class="cur"></span>';$('sqMeta').innerHTML='Thinking…';cur=null;draw();
+  $('sqPlan').innerHTML=QQ.plan.map((p,i)=>(i?'<span class="ar">→</span>':'')+`<span class="pn" data-i="${i}"><b>${p}</b><span>·</span></span>`).join('');
+  await wait(reduce?100:450);const full='-- '+QQ.title+'\n'+QQ.sql;
+  if(reduce){sql.innerHTML=hl(full)}else{for(let i=0;i<=full.length;i+=3){sql.innerHTML=hl(full.slice(0,i))+'<span class="cur"></span>';await wait(12)}sql.innerHTML=hl(full)}
+  const t0=performance.now();const res=QQ.run();const ms=Math.max(3,Math.round((performance.now()-t0)*10+4+Math.random()*6));
+  const counts=[orders.length,res.filt,res.filt,res.rows.length*3,res.rows.length,res.rows.length];
+  const nodes=[...document.querySelectorAll('#sqPlan .pn')];for(let i=0;i<nodes.length;i++){nodes[i].classList.add('act');nodes[i].querySelector('span').textContent=fmt(i===nodes.length-1?res.rows.length:(counts[i]||res.rows.length))+' rows';await wait(reduce?60:260);nodes[i].classList.remove('act');nodes[i].classList.add('ok')}
+  cur=res;anim=0;const st=performance.now();(function a(){anim=Math.min(1,(performance.now()-st)/700);draw();if(anim<1)requestAnimationFrame(a)})();
+  $('sqMeta').innerHTML=`<b>✓ ${res.rows.length} rows</b> in ${ms} ms · scanned ${fmt(orders.length)} orders${note}`;busy=false}
+ $('sqForm').addEventListener('submit',e=>{e.preventDefault();run($('sqIn').value)});
+ $('sqChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
+ let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;setTimeout(()=>run('What sold best this week?'),400)}},{threshold:.4}).observe(cv);
+ draw()}}
+</script>
+
+<style id="it3">
+.it3{position:relative;display:block;margin-top:auto;padding-top:14px}
+.tile .it3 #it3d{position:relative;display:block;width:100%;height:320px;border-radius:18px;background:radial-gradient(ellipse at 50% 60%,rgba(143,227,184,.08),transparent 65%),#050A07;border:1px solid var(--line);cursor:grab;touch-action:pan-y}
+.it3-labels{position:absolute;left:0;right:0;top:14px;height:320px;pointer-events:none;overflow:hidden;border-radius:18px}
+.it3-labels span{position:absolute;left:0;top:0;white-space:nowrap;font:500 10.5px Inter,sans-serif;color:rgba(243,240,232,.85);background:rgba(4,10,7,.7);border:1px solid rgba(243,240,232,.1);padding:3px 7px;border-radius:9px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.it3-labels em{font-style:normal;font-size:10px;font-weight:600;color:#7CF0AE}
+.it3-labels span[data-s=scan] em{color:var(--gold)}.it3-labels span[data-s=warn] em{color:#F2C46B}.it3-labels span[data-s=bad] em{color:#FF8A80}.it3-labels span[data-s=fix] em{color:#7AB8FF}.it3-labels span[data-s=idle] em{color:var(--dim)}
+.it3-labels span[data-s=bad]{border-color:rgba(255,90,78,.5)}.it3-labels span[data-s=warn]{border-color:rgba(242,196,107,.45)}
+.it3-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.it3-bar .tb{min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid rgba(243,240,232,.18);background:rgba(243,240,232,.04);color:var(--ink);font:500 12.5px Inter,sans-serif;cursor:pointer}
+.it3-bar .tb.on{background:var(--ink);color:#07110C}
+.it3-bar .tb:disabled{opacity:.45;cursor:default}
+#itStat{font:12px ui-monospace,Menlo,monospace;color:var(--mut)}
+@media(max-width:720px){.tile .it3 #it3d,.it3-labels{height:330px}.it3-labels span{font-size:9.5px}}
 </style>
 </body></html>
