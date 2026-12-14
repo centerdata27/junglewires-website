@@ -1986,7 +1986,7 @@ const cv=document.getElementById('opSpark');if(cv){const x=cv.getContext('2d');c
 .lbC{min-height:400px!important}
 .lbD{min-height:600px!important}
 .lbE{grid-row:span 2;min-height:940px;background:radial-gradient(ellipse at 50% 40%,rgba(143,227,184,.06),transparent 60%),#040806}
-.lbF{min-height:600px;background:radial-gradient(ellipse at 50% 80%,rgba(216,192,138,.08),transparent 60%),#050A07}
+.lbF{min-height:680px;background:radial-gradient(ellipse at 50% 80%,rgba(216,192,138,.08),transparent 60%),#050A07}
 .lbG{min-height:480px;background:#050A07}
 #paint3d{cursor:crosshair;touch-action:none}
 #pit3d{cursor:pointer;touch-action:pan-y}
@@ -2415,13 +2415,15 @@ try{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.d
 })();
 </script>
 <style id="w3d">
-.lbF .lbt.w3d{padding-top:70px}
+.lbF{display:flex;flex-direction:column}
+.lbF #pit3d{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;min-height:320px}
+.lbF .lbt.w3d{position:relative;padding-top:8px;background:none;border-top:1px solid var(--line)}
 .lbF .lbt.w3d p{max-width:520px}
 .w3d-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
 .w3d-tags li{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid rgba(216,192,138,.35);color:var(--ink);background:rgba(4,10,7,.55);backdrop-filter:blur(6px)}
 .w3d-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
 .w3d-note{font-size:12.5px;color:var(--dim)}
-@media(max-width:720px){.lbF{min-height:640px!important}}
+@media(max-width:720px){.lbF{min-height:0!important}.lbF #pit3d{min-height:300px}}
 </style>
 <script>(()=>{const a=document.getElementById('w3dCta');if(!a)return;a.addEventListener('click',()=>{const s=document.getElementById('f-need');if(s){s.value='A website';s.dispatchEvent(new Event('change',{bubbles:true}))}const m=document.querySelector('#contact textarea');if(m&&!m.value)m.value="I'm interested in a 3D website: ";})})();</script>
 </body></html>
