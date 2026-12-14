@@ -31,7 +31,25 @@ export class Plaza extends DurableObject {
     }
   }
 
+  // AI poll: one shared tally, stored in this object's storage. No IPs, no cookies.
+  async poll(request) {
+    const OPTIONS = 4;
+    let counts = (await this.ctx.storage.get("ai1")) || new Array(OPTIONS).fill(0);
+    if (request.method === "POST") {
+      let c = -1;
+      try { const body = await request.text(); if (body.length < 100) c = JSON.parse(body).c; } catch { /* bad body */ }
+      if (!Number.isInteger(c) || c < 0 || c >= OPTIONS) {
+        return Response.json({ error: "bad choice" }, { status: 400 });
+      }
+      counts = counts.slice();
+      counts[c]++;
+      await this.ctx.storage.put("ai1", counts);
+    }
+    return Response.json({ counts, total: counts.reduce((a, b) => a + b, 0) });
+  }
+
   async fetch(request) {
+    if (new URL(request.url).pathname === "/poll") return this.poll(request);
     const current = this.people();
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
@@ -111,6 +129,20 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/") {
       return new Response("Junglewires Live is running.", { headers: { "content-type": "text/plain" } });
+    }
+    if (url.pathname === "/poll") {
+      const origin = request.headers.get("Origin") || "";
+      const devOrigin = env.ALLOW_LOCAL === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+      const ok = ALLOWED_ORIGINS.includes(origin) || devOrigin;
+      const cors = { "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0], "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+      if (request.method === "POST" && !ok) return new Response("Forbidden", { status: 403, headers: cors });
+      if (request.method !== "GET" && request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: cors });
+      const res = await env.PLAZA.get(env.PLAZA.idFromName("poll")).fetch(request);
+      const h = new Headers(res.headers);
+      for (const [k, v] of Object.entries(cors)) h.set(k, v);
+      h.set("Cache-Control", "no-store");
+      return new Response(res.body, { status: res.status, headers: h });
     }
     if (url.pathname !== "/plaza") return new Response("Not found", { status: 404 });
     if (request.headers.get("Upgrade") !== "websocket") {
