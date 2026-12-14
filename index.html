@@ -274,7 +274,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
     <div>
       <span class="pill hi" style="--d:.05s"><i></i>Now booking new clients everywhere</span>
       <h1 class="h1p"><span class="ln"><span class="w">Tech</span> <span class="w">that</span> <span class="w">works.</span></span><span class="ln"><em class="w">So you can run</em></span><span class="ln"><em class="w">your business.</em></span></h1>
-      <p class="lead hi" style="--d:.75s">Junglewires sets up your IT, gets your team started with AI, builds the websites and apps your business runs on, and trains your team in person, with video courses coming soon. One team, one point of contact, in English or Spanish.</p>
+      <p class="lead hi" style="--d:.75s">Junglewires manages your IT and shapes every tool around how your business works: IT, AI, websites, apps and in-person training. No one-size-fits-all packages, no software you don't need. One team, one point of contact, in English or Spanish.</p>
       <div class="row hi" style="--d:.9s">
         <a class="btn w mag" href="#contact">Book a free consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn o mag" href="#work">Explore the 3D lab</a>
@@ -294,7 +294,7 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
     <div><b>Free</b><span>first consultation</span></div>
     <div><b>Upfront</b><span>price before work starts</span></div>
     <div><b>All-in-one</b><span>IT · AI · web · apps · training</span></div>
-    <div><b>Anywhere</b><span>clients near and far</span></div>
+    <div><b>Tailored</b><span>built around your needs</span></div>
     <div><b>EN / ES</b><span>Se habla español</span></div>
   </div>
 </section>
@@ -571,13 +571,17 @@ h1 .x{text-shadow:0 1px 0 #0d3322,0 2px 0 #0c2f1f,0 3px 0 #0b2a1c,0 4px 0 #0a261
   <div class="wrap ab">
     <div>
       <p class="kick" data-r><b>07</b>Why Junglewires</p>
-      <h2 data-r>Custom work, <em>not templates.</em></h2>
+      <h2 data-r>Every client is different. <em>So is every plan.</em></h2>
+      <ul class="pledge" data-r aria-label="Our promises"><li><i>✦</i>We listen first</li><li><i>✦</i>We recommend, never upsell</li><li><i>✦</i>We manage it for you</li><li><i>✦</i>We adjust as you grow</li></ul>
     </div>
     <div>
-      <p>New businesses usually juggle one company for computers, another for the website and nobody for AI. None of it talks to each other, and nobody explains it in plain words.</p>
-      <p>Junglewires handles all of it in one place. Your IT, your AI tools, your website and your apps are planned together, built to fit how you work, and supported after launch.</p>
+      <p>We're not here to sell you software. Junglewires is your IT partner: we manage your technology for you and only recommend the tools your business actually needs. If you don't need it, you won't pay for it.</p>
+      <p>We start by learning how you work, then shape everything around you: your computers, accounts, AI tools, website and apps. When your business changes, we adjust with you.</p>
+      <p class="pl-big">Here, every client is special and important. Small shop or growing team, you get a real person who knows your setup and picks up when you call. <em>With us, you'll never feel left out.</em></p>
       <div class="facts" style="margin-top:28px">
-        <div><b>1</b><span>point of contact for all your tech</span></div>
+        <div><b>1</b><span>point of contact who knows your setup</span></div>
+        <div><b>0</b><span>tools you don't need</span></div>
+        <div><b>100%</b><span>built around your business</span></div>
         <div><b>2</b><span>languages: English and Spanish</span></div>
       </div>
     </div>
@@ -2615,4 +2619,10 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  rings.forEach((l,k)=>l.rotation.z+=dt*(.05+k*.03));cam.position.x+=(st.mx*.6-cam.position.x)*.05;cam.position.y+=(-st.my*.4-cam.position.y)*.05;cam.lookAt(0,0,0);r.render(scene,cam)}
 requestAnimationFrame(frame)})();
 </script>
+<style id="pledge">
+.pledge{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.pledge li{display:flex;align-items:center;gap:12px;font:italic 400 clamp(20px,2vw,26px)/1.2 var(--serif);color:var(--ink)}
+.pledge i{font-style:normal;font-size:12px;color:var(--gold)}
+#about .pl-big{font-size:17px;color:var(--ink)}#about .pl-big em{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.15em}
+</style>
 </body></html>
