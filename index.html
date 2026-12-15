@@ -1141,7 +1141,7 @@ function product(){
  const canvas=document.getElementById('prod3d');if(!canvas)return;const wrap=canvas.parentElement;
  const r=makeRenderer(canvas);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
  const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.fog=new THREE.Fog(0x050A07,16,30);
- const cam=new THREE.PerspectiveCamera(321,.1,100);
+ const cam=new THREE.PerspectiveCamera(32,1,.1,100);
  const W=new THREE.Group();scene.add(W);
  const C={gold:0xD8C08A,jade:0x8FE3B8,ivory:0xF3F0E8,violet:0xC58BFF,amber:0xF2C46B,red:0xFF5A4E,sky:0x7AB8FF};
  const metal=(c,e=0)=>new THREE.MeshPhysicalMaterial({color:c,metalness:.7,roughness:.28,clearcoat:.6,emissive:c,emissiveIntensity:e});
